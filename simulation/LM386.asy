@@ -1,0 +1,37 @@
+Version 4
+SymbolType BLOCK
+LINE Normal -32 32 -32 -32
+LINE Normal 32 0 -32 32
+LINE Normal -32 -32 32 0
+TEXT -26 16 Left 0 -
+TEXT -28 -17 Left 0 +
+TEXT 9 -17 Left 0 Vs
+TEXT 8 16 Left 0 gnd
+WINDOW 3 67 2 Top 2
+SYMATTR Value LM386
+SYMATTR Prefix X
+SYMATTR ModelFile LM386.sub
+PIN -32 16 NONE 8
+PINATTR PinName inn
+PINATTR SpiceOrder 1
+PIN -32 -16 NONE 8
+PINATTR PinName inp
+PINATTR SpiceOrder 2
+PIN 16 80 RIGHT 8
+PINATTR PinName byp
+PINATTR SpiceOrder 3
+PIN 16 112 RIGHT 8
+PINATTR PinName g1
+PINATTR SpiceOrder 4
+PIN 16 144 RIGHT 8
+PINATTR PinName g8
+PINATTR SpiceOrder 5
+PIN 32 0 NONE 8
+PINATTR PinName out
+PINATTR SpiceOrder 6
+PIN 0 -16 NONE 8
+PINATTR PinName vs
+PINATTR SpiceOrder 7
+PIN 0 16 NONE 6
+PINATTR PinName gnd
+PINATTR SpiceOrder 8

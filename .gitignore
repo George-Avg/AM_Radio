@@ -1,0 +1,6 @@
+# LTspice generated output files
+*.raw
+*.log
+*.net
+*.fft
+*.op.raw
