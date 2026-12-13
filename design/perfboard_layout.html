@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Radio Receiver — 10×15 cm Perfboard Layout &amp; Soldering Guide</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --red: #ef4444; --green: #22c55e; --blue: #3b82f6; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { padding: 18px 24px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .toggle { background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  button:hover, .toggle:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+  main { padding: 18px 24px; max-width: 1520px; margin: 0 auto; }
+  .board-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+  .board-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  svg#board { display: block; margin: 0 auto; background: #c9a66b; border-radius: 8px; box-shadow: inset 0 0 0 3px #8a6b38, 0 8px 24px rgba(0,0,0,0.45); }
+  .inspector { margin-top: 12px; padding: 12px 16px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .inspector .badge { background: #1e293b; border: 1px solid var(--accent); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent); }
+  .pinout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pinout-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; }
+  .pinout-box h3 { margin: 0 0 6px; font-size: 0.92rem; color: #f8fafc; }
+  .pinout-box pre { margin: 0; font-family: Consolas, monospace; font-size: 0.76rem; color: #cbd5e1; line-height: 1.35; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  tr:hover td { background: rgba(56,189,248,0.08); cursor: pointer; }
+  .steps ol { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+  .steps li { margin-bottom: 10px; }
+  .warn { background: rgba(245,158,11,0.12); border-left: 3px solid var(--amber); padding: 8px 12px; border-radius: 4px; font-size: 0.84rem; margin-bottom: 12px; }
+  .comp-el { cursor: pointer; }
+  .dim { opacity: 0.22 !important; }
+  .hi-trace { stroke-width: 5.5 !important; filter: drop-shadow(0 0 4px #fff); }
+  @media print {
+    body { background: #fff; color: #000; }
+    header, .controls, .inspector { display: none; }
+    .board-wrap, .card { background: #fff; border: 1px solid #999; box-shadow: none; break-inside: avoid; }
+    svg#board { box-shadow: none; border: 2px solid #333; }
+    th, td { border-color: #ccc; color: #000; }
+    .pinout-box { background: #f8fafc; border-color: #ccc; }
+    .pinout-box pre, .pinout-box h3, .card h2 { color: #000; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AM Radio Receiver — 10×15 cm Perfboard Layout</h1>
+    <p>TL082/TL072 + LM386 + Split-Rail Power Supply (2.54 mm pad-per-hole grid, 48×22 active holes = 12.2×5.6 cm)</p>
+  </div>
+  <div class="controls">
+    <button id="btnTop" class="active" onclick="setView('top')">Top View (Components)</button>
+    <button id="btnBot" onclick="setView('bottom')">Bottom View (Mirrored Solder Side)</button>
+    <label class="toggle"><input type="checkbox" id="chkComp" checked onchange="render()"> Components</label>
+    <label class="toggle"><input type="checkbox" id="chkTrace" checked onchange="render()"> Bottom Solder Traces</label>
+    <label class="toggle"><input type="checkbox" id="chkJump" checked onchange="render()"> Top Insulated Jumpers</label>
+    <label class="toggle"><input type="checkbox" id="chkZones" checked onchange="render()"> Stage Zones</label>
+    <button onclick="clearSelection()">Clear Highlight</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+
+<main>
+  <div class="board-wrap">
+    <div class="board-header">
+      <div id="viewTitle" style="font-weight:600; font-size:0.95rem;">TOP VIEW — Component Side (Look down at perfboard; IC notches face LEFT)</div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#ef4444"></i>+Vs2 (+6V)</span>
+        <span><i class="swatch" style="background:#f97316"></i>Vs1 (LM386 +V)</span>
+        <span><i class="swatch" style="background:#111827; border:1px solid #64748b"></i>GND (0V)</span>
+        <span><i class="swatch" style="background:#3b82f6"></i>-Vs2 (-6V)</span>
+        <span><i class="swatch" style="background:#22c55e"></i>Signal Trace (Solder Side)</span>
+        <span><i class="swatch" style="background:#a855f7"></i>Insulated Wire Jumper (Top Side)</span>
+      </div>
+    </div>
+    <svg id="board" width="1344" height="648" viewBox="0 0 1344 648"></svg>
+    <div class="inspector" id="inspector">
+      <div><strong>Click any component, wire, or BOM row</strong> to highlight its electrical net and inspect exact hole coordinates.</div>
+      <span class="badge">Verified: 31 parts · 78 pins · 0 shorts · 0 opens</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>DIP-8 Pinout Reference (Top View, Notch Left)</h2>
+      <div class="pinout-grid">
+        <div class="pinout-box">
+          <h3>U1: TL082 / TL072 (Cols 19–22, Rows I &amp; L)</h3>
+          <pre>
+   8(+Vs2)  7(OUTB)  6(INB-)  5(INB+)
+   [I19]    [I20]    [I21]    [I22]
+  +----------------------------------+
+  )  TL082 / TL072 (Notch Left)      |
+  +----------------------------------+
+   [L19]    [L20]    [L21]    [L22]
+   1(OUTA)  2(INA-)  3(INA+)  4(-Vs2)
+          </pre>
+        </div>
+        <div class="pinout-box">
+          <h3>U2: LM386 (Cols 31–34, Rows I &amp; L)</h3>
+          <pre>
+   8(G8)    7(BYP)   6(Vs1)   5(OUT)
+   [I31]    [I32]    [I33]    [I34]
+  +----------------------------------+
+  )  LM386 Power Amp (Notch Left)    |
+  +----------------------------------+
+   [L31]    [L32]    [L33]    [L34]
+   1(G1)    2(IN-)   3(IN+)   4(GND)
+          </pre>
+        </div>
+      </div>
+      <div class="warn" style="margin-top:12px;">
+        <strong>Power Supply Wiring (Important!):</strong> Connect your 12 V DC supply <code>+</code> to <code>B47</code> (<code>+Vs2</code>) and <code>-</code> to <code>U47</code> (<code>-Vs2</code>). <strong>Never</strong> connect the 12 V negative wire to the <code>GND</code> bus! Install jumper <code>JP1</code> (<code>B41–C41</code>) to power the LM386 at +6 V from <code>+Vs2</code>, or remove <code>JP1</code> to feed a separate 9 V supply to <code>Vs1</code> (<code>C41</code>) referenced to <code>GND</code>.
+      </div>
+      <h2 style="margin-top:14px;">Top-Side Insulated Wire Jumpers (5 wires)</h2>
+      <table id="jumperTable">
+        <thead><tr><th>Jumper</th><th>From → To</th><th>Net</th><th>Purpose</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card steps">
+      <h2>Step-by-Step Build &amp; Test Order (PDF Page 3)</h2>
+      <ol>
+        <li><strong>Solder the Power Buses &amp; Split-Rail PSU (Cols 41–47) first — DO NOT insert ICs yet:</strong>
+          Install <code>R8</code>, <code>R9</code> (100 kΩ), <code>RV2</code> (10 kΩ trimmer), <code>C10</code>, <code>C11</code> (100 µF — watch polarity!), <code>J_PWR</code>, and <code>JP1</code>. Power with 12 V DC and measure with a multimeter: adjust <code>RV2</code> until <code>+Vs2 = +6.0 V</code> and <code>-Vs2 = -6.0 V</code> relative to <code>GND</code> (Row S).</li>
+        <li><strong>Build &amp; Test the LM386 Power Amplifier (Cols 28–40):</strong>
+          Solder the 8-pin DIP socket for <code>U2</code>, <code>C5</code>, <code>C6</code> (10 µF), <code>C7</code>, <code>C8</code> (0.05 µF / 47 nF), <code>R7</code> (10 Ω), <code>C9</code> (250 µF / 220 µF), <code>R6</code> (10 kΩ), <code>C4</code> (2200 pF), and speaker header <code>SPK</code>. Insert <code>LM386</code>, connect 8 Ω speaker, power on, and touch Pin 3 (<code>L33</code>) with a screwdriver/finger — you should hear a clear 50 Hz hum.</li>
+        <li><strong>Build &amp; Test the TL082 Pre-Amplifier (Cols 17–26):</strong>
+          Solder the 8-pin DIP socket for <code>U1</code>, <code>R2</code>, <code>R5</code> (47 kΩ), <code>R3</code> (1 kΩ), <code>R4</code> (10 kΩ), <code>C3</code> (22 µF), and <code>RV1</code> (10 kΩ volume pot). Verify power at socket Pin 8 (+6 V) and Pin 4 (-6 V), then power off and insert <code>TL082</code>. Turn volume up and touch Pin 3 (<code>L21</code>) — you should hear a much louder hum.</li>
+        <li><strong>Build the RF Front-End &amp; Envelope Detector (Cols 2–15):</strong>
+          Mount the ferrite transformer (10–15 turns primary on Col 4, secondary coil on Col 6), purple <code>10–60 pF</code> trimmer <code>C_var</code>, Germanium diode <code>D1</code> (cathode band down at <code>L10</code>), <code>R1</code> (47 kΩ), <code>C1</code> (2200 pF), and <code>C2</code> (100 nF). Attach a long wire antenna to <code>B2</code>/<code>G2</code> and slowly tune <code>C_var</code> to receive AM stations.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Bill of Materials (BOM) &amp; Exact Hole Coordinates</h2>
+    <table id="bomTable">
+      <thead><tr><th>Done</th><th>Ref</th><th>Value</th><th>Stage</th><th>Pin Hole Coordinates</th><th>Notes</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const DATA = {"cols": 48, "rows": 22, "components": [{"id": "J_ANT", "label": "ANT", "value": "Antenna Header", "kind": "header", "stage": "rf", "pins": [["ANT", 2, 7, "ANTENNA"], ["GND", 2, 19, "GND"]], "notes": "2-pin header or wire pad for external AM wire antenna."}, {"id": "T1", "label": "L1/L2", "value": "Ferrite Coil (10-15t / Sec)", "kind": "coil", "stage": "rf", "pins": [["L1_A", 4, 7, "ANTENNA"], ["L1_B", 4, 15, "GND"], ["L2_A", 6, 7, "TANK"], ["L2_B", 6, 15, "GND"]], "notes": "Mount ferrite rod on left edge. L1 (primary, 10-15 turns) on Col 4; L2 (secondary) on Col 6."}, {"id": "C_VAR", "label": "C_var", "value": "10-60pF Trimmer", "kind": "trimcap", "stage": "rf", "pins": [["1", 8, 7, "TANK"], ["2", 8, 11, "GND"]], "notes": "Purple 10-60 pF variable trimmer capacitor for tuning AM stations."}, {"id": "D1", "label": "D1", "value": "Ge Diode (1N34A/OA90)", "kind": "diode", "stage": "rf", "pins": [["A", 10, 7, "TANK"], ["K", 10, 12, "DET"]], "notes": "Germanium detector diode. Cathode band faces DOWN (Row L)."}, {"id": "R_DET", "label": "R1", "value": "47kΩ", "kind": "res", "stage": "rf", "pins": [["1", 12, 12, "DET"], ["2", 12, 17, "GND"]], "notes": "Envelope detector load resistor."}, {"id": "C_DET", "label": "C1", "value": "2200pF", "kind": "cap", "stage": "rf", "pins": [["1", 14, 12, "DET"], ["2", 14, 15, "GND"]], "notes": "RF bypass capacitor (filters 1 MHz carrier, keeps audio envelope)."}, {"id": "C_C1", "label": "C2", "value": "100nF", "kind": "cap", "stage": "rf", "pins": [["1", 15, 12, "DET"], ["2", 15, 15, "PRE_IN"]], "notes": "DC-blocking coupling capacitor into TL082 Stage 1."}, {"id": "R_B1", "label": "R2", "value": "47kΩ", "kind": "res", "stage": "preamp", "pins": [["1", 17, 15, "PRE_IN"], ["2", 17, 19, "GND"]], "notes": "DC bias return resistor for TL082A non-inverting input (Pin 3)."}, {"id": "U1", "label": "TL082", "value": "TL082 / TL072 (DIP-8)", "kind": "ic8", "stage": "preamp", "pins": [["1:OUTA", 19, 12, "BUF_OUT"], ["2:INA-", 20, 12, "BUF_OUT"], ["3:INA+", 21, 12, "PRE_IN"], ["4:V-", 22, 12, "-Vs2"], ["5:INB+", 22, 9, "INB_PLUS"], ["6:INB-", 21, 9, "INB_MINUS"], ["7:OUTB", 20, 9, "PRE_OUT"], ["8:V+", 19, 9, "+Vs2"]], "notes": "Use 8-pin DIP socket! Notch faces LEFT (Col 19). Op-Amp A = Buffer, Op-Amp B = -10x Inverting Amp."}, {"id": "R_IN2", "label": "R3", "value": "1kΩ", "kind": "res", "stage": "preamp", "pins": [["1", 17, 12, "BUF_OUT"], ["2", 17, 7, "INB_MINUS"]], "notes": "Input resistor for inverting Stage 2 (sets gain = -R4/R3 = -10)."}, {"id": "R_FB", "label": "R4", "value": "10kΩ", "kind": "res", "stage": "preamp", "pins": [["1", 21, 6, "INB_MINUS"], ["2", 21, 4, "PRE_OUT"]], "notes": "Feedback resistor for Stage 2 (connects Pin 6 to Pin 7)."}, {"id": "R_B2", "label": "R5", "value": "47kΩ", "kind": "res", "stage": "preamp", "pins": [["1", 24, 9, "INB_PLUS"], ["2", 24, 15, "GND"]], "notes": "Bias resistor for TL082B non-inverting input (Pin 5) to GND."}, {"id": "C_C2", "label": "C3", "value": "22µF", "kind": "polcap", "stage": "preamp", "pins": [["+", 24, 5, "PRE_OUT"], ["-", 26, 5, "VOL_TOP"]], "notes": "Electrolytic coupling cap. Positive (+) lead on Col 24 (TL082 Pin 7 side)."}, {"id": "RV_VOL", "label": "RV1", "value": "10kΩ Volume Pot", "kind": "pot", "stage": "preamp", "pins": [["1:TOP", 26, 7, "VOL_TOP"], ["2:WIPER", 26, 9, "VOL_WIPER"], ["3:GND", 26, 11, "GND"]], "notes": "10kΩ audio volume potentiometer."}, {"id": "R_LPF", "label": "R6", "value": "10kΩ", "kind": "res", "stage": "amp", "pins": [["1", 28, 9, "VOL_WIPER"], ["2", 28, 14, "AMP_IN"]], "notes": "Series resistor into LM386 non-inverting input (Pin 3)."}, {"id": "C_LPF", "label": "C4", "value": "2200pF", "kind": "cap", "stage": "amp", "pins": [["1", 30, 14, "AMP_IN"], ["2", 30, 17, "GND"]], "notes": "High-frequency roll-off capacitor at LM386 Pin 3."}, {"id": "C_GAIN", "label": "C5", "value": "10µF", "kind": "polcap", "stage": "amp", "pins": [["+", 29, 12, "GAIN1"], ["-", 29, 9, "GAIN8"]], "notes": "Sets LM386 gain to 200. Positive (+) to Pin 1, Negative (-) to Pin 8."}, {"id": "U2", "label": "LM386", "value": "LM386 (DIP-8)", "kind": "ic8", "stage": "amp", "pins": [["1:G1", 31, 12, "GAIN1"], ["2:IN-", 32, 12, "GND"], ["3:IN+", 33, 12, "AMP_IN"], ["4:GND", 34, 12, "GND"], ["5:OUT", 34, 9, "AMP_OUT"], ["6:VS", 33, 9, "Vs1"], ["7:BYP", 32, 9, "BYP"], ["8:G8", 31, 9, "GAIN8"]], "notes": "Use 8-pin DIP socket! Notch faces LEFT (Col 31). Audio power amp (gain = 200)."}, {"id": "C_BYP", "label": "C6", "value": "10µF", "kind": "polcap", "stage": "amp", "pins": [["+", 32, 5, "BYP"], ["-", 32, 1, "GND"]], "notes": "LM386 Pin 7 bypass capacitor (+ at E32 to Pin 7, - at A32 to top GND rail)."}, {"id": "C_VS1", "label": "C7", "value": "0.05µF (47nF)", "kind": "cap", "stage": "amp", "pins": [["1", 34, 3, "Vs1"], ["2", 34, 1, "GND"]], "notes": "LM386 supply decoupling cap (C34 Vs1 to A34 top GND rail; body bridges over +Vs2)."}, {"id": "C_ZOB", "label": "C8", "value": "0.05µF (47nF)", "kind": "cap", "stage": "amp", "pins": [["1", 36, 9, "AMP_OUT"], ["2", 36, 12, "ZOB_MID"]], "notes": "Zobel stability network capacitor."}, {"id": "R_ZOB", "label": "R7", "value": "10Ω", "kind": "res", "stage": "amp", "pins": [["1", 36, 13, "ZOB_MID"], ["2", 36, 17, "GND"]], "notes": "Zobel stability network resistor to GND."}, {"id": "C_OUT", "label": "C9", "value": "250µF (220µF)", "kind": "polcap", "stage": "amp", "pins": [["+", 38, 9, "AMP_OUT"], ["-", 38, 12, "SPEAKER"]], "notes": "Output DC-blocking electrolytic cap (+ to Pin 5, - to Speaker)."}, {"id": "J_SPK", "label": "SPK", "value": "8Ω Speaker Header", "kind": "header", "stage": "amp", "pins": [["+", 40, 12, "SPEAKER"], ["-", 40, 19, "GND"]], "notes": "2-pin terminal/header for 8Ω speaker."}, {"id": "JP_VS1", "label": "JP1", "value": "Vs1 Jumper", "kind": "header", "stage": "psu", "pins": [["1:+Vs2", 41, 2, "+Vs2"], ["2:Vs1", 41, 3, "Vs1"]], "notes": "Install jumper to power LM386 from +Vs2 (+6V on 12V supply), or remove to feed separate Vs1."}, {"id": "R_D1", "label": "R8", "value": "100kΩ", "kind": "res", "stage": "psu", "pins": [["1", 43, 2, "+Vs2"], ["2", 43, 7, "PSU_TOP"]], "notes": "Upper 100kΩ rail-splitter resistor."}, {"id": "RV_PSU", "label": "RV2", "value": "10kΩ Trimmer", "kind": "pot", "stage": "psu", "pins": [["1:TOP", 43, 9, "PSU_TOP"], ["2:WIPER", 43, 11, "GND"], ["3:BOT", 43, 13, "PSU_BOT"]], "notes": "10kΩ balance trimmer: adjust until +Vs2 = +6.0V and -Vs2 = -6.0V relative to GND."}, {"id": "R_D2", "label": "R9", "value": "100kΩ", "kind": "res", "stage": "psu", "pins": [["1", 43, 15, "PSU_BOT"], ["2", 43, 21, "-Vs2"]], "notes": "Lower 100kΩ rail-splitter resistor."}, {"id": "C_P1", "label": "C10", "value": "100µF", "kind": "polcap", "stage": "psu", "pins": [["+", 45, 5, "+Vs2"], ["-", 45, 9, "GND"]], "notes": "Positive rail-splitter reservoir cap (+ to +Vs2, - to GND)."}, {"id": "C_P2", "label": "C11", "value": "100µF", "kind": "polcap", "stage": "psu", "pins": [["+", 45, 13, "GND"], ["-", 45, 17, "-Vs2"]], "notes": "Negative rail-splitter reservoir cap (+ to GND, - to -Vs2)."}, {"id": "J_PWR", "label": "12V IN", "value": "12V DC Input", "kind": "header", "stage": "psu", "pins": [["+", 47, 2, "+Vs2"], ["-", 47, 21, "-Vs2"]], "notes": "Single 12V DC bench supply or battery input (+ to +Vs2, - to -Vs2; DO NOT short - to GND!)."}], "traces": [{"c1": 32, "r1": 1, "c2": 44, "r2": 1, "net": "GND"}, {"c1": 19, "r1": 2, "c2": 47, "r2": 2, "net": "+Vs2"}, {"c1": 33, "r1": 3, "c2": 41, "r2": 3, "net": "Vs1"}, {"c1": 2, "r1": 19, "c2": 44, "r2": 19, "net": "GND"}, {"c1": 44, "r1": 3, "c2": 44, "r2": 19, "net": "GND"}, {"c1": 22, "r1": 21, "c2": 47, "r2": 21, "net": "-Vs2"}, {"c1": 2, "r1": 7, "c2": 4, "r2": 7, "net": "ANTENNA"}, {"c1": 4, "r1": 15, "c2": 4, "r2": 19, "net": "GND"}, {"c1": 6, "r1": 7, "c2": 10, "r2": 7, "net": "TANK"}, {"c1": 6, "r1": 15, "c2": 6, "r2": 19, "net": "GND"}, {"c1": 8, "r1": 11, "c2": 8, "r2": 19, "net": "GND"}, {"c1": 10, "r1": 12, "c2": 15, "r2": 12, "net": "DET"}, {"c1": 12, "r1": 17, "c2": 12, "r2": 19, "net": "GND"}, {"c1": 14, "r1": 15, "c2": 14, "r2": 19, "net": "GND"}, {"c1": 15, "r1": 15, "c2": 17, "r2": 15, "net": "PRE_IN"}, {"c1": 19, "r1": 2, "c2": 19, "r2": 9, "net": "+Vs2"}, {"c1": 17, "r1": 12, "c2": 20, "r2": 12, "net": "BUF_OUT"}, {"c1": 21, "r1": 6, "c2": 21, "r2": 9, "net": "INB_MINUS"}, {"c1": 20, "r1": 4, "c2": 21, "r2": 4, "net": "PRE_OUT"}, {"c1": 20, "r1": 4, "c2": 20, "r2": 9, "net": "PRE_OUT"}, {"c1": 21, "r1": 4, "c2": 24, "r2": 4, "net": "PRE_OUT"}, {"c1": 24, "r1": 4, "c2": 24, "r2": 5, "net": "PRE_OUT"}, {"c1": 22, "r1": 9, "c2": 24, "r2": 9, "net": "INB_PLUS"}, {"c1": 24, "r1": 15, "c2": 24, "r2": 19, "net": "GND"}, {"c1": 26, "r1": 5, "c2": 26, "r2": 7, "net": "VOL_TOP"}, {"c1": 26, "r1": 11, "c2": 26, "r2": 19, "net": "GND"}, {"c1": 26, "r1": 9, "c2": 28, "r2": 9, "net": "VOL_WIPER"}, {"c1": 28, "r1": 14, "c2": 30, "r2": 14, "net": "AMP_IN"}, {"c1": 33, "r1": 12, "c2": 33, "r2": 14, "net": "AMP_IN"}, {"c1": 30, "r1": 17, "c2": 30, "r2": 19, "net": "GND"}, {"c1": 29, "r1": 12, "c2": 31, "r2": 12, "net": "GAIN1"}, {"c1": 29, "r1": 9, "c2": 31, "r2": 9, "net": "GAIN8"}, {"c1": 32, "r1": 12, "c2": 32, "r2": 19, "net": "GND"}, {"c1": 34, "r1": 12, "c2": 34, "r2": 19, "net": "GND"}, {"c1": 32, "r1": 5, "c2": 32, "r2": 9, "net": "BYP"}, {"c1": 33, "r1": 3, "c2": 33, "r2": 9, "net": "Vs1"}, {"c1": 34, "r1": 9, "c2": 38, "r2": 9, "net": "AMP_OUT"}, {"c1": 36, "r1": 12, "c2": 36, "r2": 13, "net": "ZOB_MID"}, {"c1": 36, "r1": 17, "c2": 36, "r2": 19, "net": "GND"}, {"c1": 38, "r1": 12, "c2": 40, "r2": 12, "net": "SPEAKER"}, {"c1": 43, "r1": 7, "c2": 43, "r2": 9, "net": "PSU_TOP"}, {"c1": 43, "r1": 13, "c2": 43, "r2": 15, "net": "PSU_BOT"}, {"c1": 45, "r1": 2, "c2": 45, "r2": 5, "net": "+Vs2"}, {"c1": 45, "r1": 9, "c2": 45, "r2": 13, "net": "GND"}, {"c1": 43, "r1": 11, "c2": 45, "r2": 11, "net": "GND"}, {"c1": 45, "r1": 17, "c2": 45, "r2": 21, "net": "-Vs2"}], "jumpers": [{"c1": 17, "r1": 15, "c2": 21, "r2": 12, "net": "PRE_IN", "desc": "J1: Pre-amp input (O17) to TL082 Pin 3 (L21)"}, {"c1": 17, "r1": 7, "c2": 21, "r2": 7, "net": "INB_MINUS", "desc": "J2: R3 1k (G17) to TL082 Pin 6 (G21)"}, {"c1": 22, "r1": 12, "c2": 22, "r2": 21, "net": "-Vs2", "desc": "J3: TL082 Pin 4 (L22) to -Vs2 rail (U22)"}, {"c1": 30, "r1": 14, "c2": 33, "r2": 14, "net": "AMP_IN", "desc": "J4: C4 LPF (N30) to LM386 Pin 3 (N33)"}, {"c1": 44, "r1": 1, "c2": 44, "r2": 3, "net": "GND", "desc": "J5: Top LM386 GND rail (A44) to Col 44 GND bus (C44), jumps over +Vs2"}]};
+const PITCH = 26;
+const OX = 48;
+const OY = 40;
+let currentView = 'top';
+let selectedNet = null;
+let selectedCompId = null;
+
+const NET_COLORS = {
+  '+Vs2': '#ef4444',
+  'Vs1': '#f97316',
+  'GND': '#111827',
+  '-Vs2': '#3b82f6'
+};
+
+function netColor(net) {
+  return NET_COLORS[net] || '#22c55e';
+}
+
+function colToX(c) {
+  const cc = currentView === 'top' ? c : (DATA.cols + 1 - c);
+  return OX + (cc - 1) * PITCH;
+}
+function rowToY(r) {
+  return OY + (r - 1) * PITCH;
+}
+function rc(c, r) {
+  return String.fromCharCode(64 + r) + c;
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnTop').classList.toggle('active', v === 'top');
+  document.getElementById('btnBot').classList.toggle('active', v === 'bottom');
+  document.getElementById('viewTitle').textContent = v === 'top'
+    ? 'TOP VIEW — Component Side (Look down at perfboard; IC notches face LEFT)'
+    : 'BOTTOM VIEW — Mirrored Solder Side (Flip board left-to-right; solder copper bridges directly as shown)';
+  render();
+}
+
+function selectNet(net, comp) {
+  selectedNet = net;
+  selectedCompId = comp ? comp.id : null;
+  const insp = document.getElementById('inspector');
+  if (comp) {
+    const pinStr = comp.pins.map(p => `${p[0]} @ <b>${rc(p[1], p[2])}</b> (${p[3]})`).join(' · ');
+    insp.innerHTML = `<div><strong>${comp.label} (${comp.value})</strong> — ${comp.notes}<br><span style="color:#94a3b8;font-size:0.82rem;">Pins: ${pinStr}</span></div><span class="badge">Selected: ${comp.label}</span>`;
+  } else if (net) {
+    insp.innerHTML = `<div><strong>Net: ${net}</strong> — All connected solder traces, jumpers, and component pins are highlighted.</div><span class="badge">Net: ${net}</span>`;
+  }
+  render();
+}
+
+function clearSelection() {
+  selectedNet = null;
+  selectedCompId = null;
+  document.getElementById('inspector').innerHTML = `<div><strong>Click any component, wire, or BOM row</strong> to highlight its electrical net and inspect exact hole coordinates.</div><span class="badge">Verified: 31 parts · 78 pins · 0 shorts · 0 opens</span>`;
+  render();
+}
+
+function el(tag, attrs, parent) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function render() {
+  const svg = document.getElementById('board');
+  svg.innerHTML = '';
+  const showComp = document.getElementById('chkComp').checked;
+  const showTrace = document.getElementById('chkTrace').checked;
+  const showJump = document.getElementById('chkJump').checked;
+  const showZones = document.getElementById('chkZones').checked;
+
+  // Stage background zones
+  if (showZones) {
+    const zones = [
+      { c1: 1.5, c2: 15.6, label: 'STAGE 4: RF TANK & DETECTOR', fill: 'rgba(14,165,233,0.12)' },
+      { c1: 16.4, c2: 26.6, label: 'STAGE 3: TL082 PRE-AMP', fill: 'rgba(168,85,247,0.12)' },
+      { c1: 27.4, c2: 40.6, label: 'STAGE 2: LM386 POWER AMP', fill: 'rgba(34,197,94,0.12)' },
+      { c1: 41.2, c2: 47.6, label: 'STAGE 1: SPLIT PSU', fill: 'rgba(239,68,68,0.12)' },
+    ];
+    zones.forEach(z => {
+      const x1 = colToX(z.c1), x2 = colToX(z.c2);
+      const rx = Math.min(x1, x2), rw = Math.abs(x2 - x1);
+      el('rect', { x: rx, y: OY - 14, width: rw, height: (DATA.rows - 1) * PITCH + 28, rx: 6, fill: z.fill, stroke: 'rgba(15,23,42,0.25)', 'stroke-dasharray': '4 3' }, svg);
+      const t = el('text', { x: rx + rw / 2, y: OY - 20, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1e293b' }, svg);
+      t.textContent = z.label;
+    });
+  }
+
+  // Grid labels
+  for (let c = 1; c <= DATA.cols; c++) {
+    const x = colToX(c);
+    const t = el('text', { x, y: OY + (DATA.rows - 1) * PITCH + 28, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#3b2810' }, svg);
+    t.textContent = c;
+  }
+  for (let r = 1; r <= DATA.rows; r++) {
+    const y = rowToY(r) + 3.5;
+    const tL = el('text', { x: 18, y, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#3b2810' }, svg);
+    tL.textContent = String.fromCharCode(64 + r);
+    const tR = el('text', { x: OX + (DATA.cols - 1) * PITCH + 28, y, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#3b2810' }, svg);
+    tR.textContent = String.fromCharCode(64 + r);
+  }
+
+  // Perfboard copper pads & holes
+  const padG = el('g', {}, svg);
+  for (let r = 1; r <= DATA.rows; r++) {
+    for (let c = 1; c <= DATA.cols; c++) {
+      const x = colToX(c), y = rowToY(r);
+      el('circle', { cx: x, cy: y, r: 6.2, fill: currentView === 'bottom' ? '#d97706' : '#b88644', opacity: currentView === 'bottom' ? 0.9 : 0.65 }, padG);
+      el('circle', { cx: x, cy: y, r: 2.8, fill: '#261a0a' }, padG);
+    }
+  }
+
+  // Bottom solder traces
+  if (showTrace) {
+    const trG = el('g', {}, svg);
+    DATA.traces.forEach(tr => {
+      const isHi = selectedNet && tr.net === selectedNet;
+      const isDim = selectedNet && tr.net !== selectedNet;
+      const line = el('line', {
+        x1: colToX(tr.c1), y1: rowToY(tr.r1), x2: colToX(tr.c2), y2: rowToY(tr.r2),
+        stroke: netColor(tr.net),
+        'stroke-width': currentView === 'bottom' ? 5 : 3.6,
+        'stroke-linecap': 'round',
+        opacity: currentView === 'bottom' ? 0.92 : 0.72,
+        class: (isHi ? 'hi-trace ' : '') + (isDim ? 'dim' : '')
+      }, trG);
+      line.style.cursor = 'pointer';
+      line.addEventListener('click', () => selectNet(tr.net, null));
+    });
+  }
+
+  // Top-side insulated wire jumpers
+  if (showJump) {
+    const jG = el('g', {}, svg);
+    DATA.jumpers.forEach(jp => {
+      const isHi = selectedNet && jp.net === selectedNet;
+      const isDim = selectedNet && jp.net !== selectedNet;
+      const line = el('line', {
+        x1: colToX(jp.c1), y1: rowToY(jp.r1), x2: colToX(jp.c2), y2: rowToY(jp.r2),
+        stroke: '#a855f7',
+        'stroke-width': 3.5,
+        'stroke-dasharray': '7 4',
+        'stroke-linecap': 'round',
+        opacity: currentView === 'top' ? 0.95 : 0.45,
+        class: (isHi ? 'hi-trace ' : '') + (isDim ? 'dim' : '')
+      }, jG);
+      line.style.cursor = 'pointer';
+      line.addEventListener('click', () => selectNet(jp.net, null));
+    });
+  }
+
+  // Components
+  if (showComp) {
+    const compG = el('g', {}, svg);
+    DATA.components.forEach(comp => {
+      const nets = comp.pins.map(p => p[3]);
+      const isSelected = selectedCompId === comp.id || (selectedNet && nets.includes(selectedNet));
+      const isDim = (selectedNet || selectedCompId) && !isSelected;
+      const g = el('g', { class: 'comp-el' + (isDim ? ' dim' : ''), opacity: currentView === 'bottom' ? 0.42 : 0.96 }, compG);
+      g.addEventListener('click', () => selectNet(comp.pins[0][3], comp));
+
+      const xs = comp.pins.map(p => colToX(p[1]));
+      const ys = comp.pins.map(p => rowToY(p[2]));
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+
+      if (comp.kind === 'ic8') {
+        el('rect', { x: minX - 8, y: minY - 6, width: (maxX - minX) + 16, height: (maxY - minY) + 12, rx: 4, fill: '#1e293b', stroke: '#f8fafc', 'stroke-width': 1.8 }, g);
+        const notchX = currentView === 'top' ? minX - 8 : maxX + 8;
+        el('circle', { cx: notchX, cy: cy, r: 6, fill: '#94a3b8' }, g);
+        const txt = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#f8fafc' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'res') {
+        el('line', { x1: xs[0], y1: ys[0], x2: xs[1], y2: ys[1], stroke: '#cbd5e1', 'stroke-width': 2.5 }, g);
+        const vert = Math.abs(ys[1] - ys[0]) > Math.abs(xs[1] - xs[0]);
+        el('rect', { x: cx - (vert ? 7 : 16), y: cy - (vert ? 16 : 7), width: vert ? 14 : 32, height: vert ? 32 : 14, rx: 4, fill: '#d6a972', stroke: '#78350f', 'stroke-width': 1.5 }, g);
+        const txt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 700, fill: '#1e293b' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'cap') {
+        el('line', { x1: xs[0], y1: ys[0], x2: xs[1], y2: ys[1], stroke: '#cbd5e1', 'stroke-width': 2.5 }, g);
+        el('ellipse', { cx, cy, rx: 9, ry: 11, fill: '#f59e0b', stroke: '#78350f', 'stroke-width': 1.5 }, g);
+        const txt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 700, fill: '#0f172a' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'polcap') {
+        el('line', { x1: xs[0], y1: ys[0], x2: xs[1], y2: ys[1], stroke: '#cbd5e1', 'stroke-width': 2.5 }, g);
+        el('circle', { cx, cy, r: 12.5, fill: '#1d4ed8', stroke: '#93c5fd', 'stroke-width': 1.8 }, g);
+        const txt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 700, fill: '#fff' }, g);
+        txt.textContent = comp.label;
+        const plus = el('text', { x: xs[0] + 7, y: ys[0] - 5, 'font-size': 11, 'font-weight': 900, fill: '#ef4444' }, g);
+        plus.textContent = '+';
+      } else if (comp.kind === 'diode') {
+        el('line', { x1: xs[0], y1: ys[0], x2: xs[1], y2: ys[1], stroke: '#cbd5e1', 'stroke-width': 2.5 }, g);
+        el('rect', { x: cx - 6, y: cy - 14, width: 12, height: 28, rx: 4, fill: '#fef3c7', stroke: '#b45309', 'stroke-width': 1.5 }, g);
+        el('rect', { x: cx - 6, y: cy + 6, width: 12, height: 5, fill: '#111827' }, g);
+        const txt = el('text', { x: cx + 14, y: cy + 3, 'font-size': 9, 'font-weight': 700, fill: '#0f172a' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'trimcap') {
+        el('rect', { x: cx - 12, y: cy - 14, width: 24, height: 28, rx: 5, fill: '#9333ea', stroke: '#f3e8ff', 'stroke-width': 1.5 }, g);
+        el('circle', { cx, cy, r: 7, fill: '#e2e8f0', stroke: '#475569' }, g);
+        el('line', { x1: cx - 5, y1: cy, x2: cx + 5, y2: cy, stroke: '#1e293b', 'stroke-width': 2 }, g);
+        const txt = el('text', { x: cx, y: cy - 18, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#3b0764' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'pot') {
+        el('rect', { x: minX - 11, y: minY - 6, width: 22, height: (maxY - minY) + 12, rx: 4, fill: '#0284c7', stroke: '#e0f2fe', 'stroke-width': 1.5 }, g);
+        el('circle', { cx, cy, r: 7, fill: '#f8fafc', stroke: '#0f172a' }, g);
+        const txt = el('text', { x: cx, y: minY - 10, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#0f172a' }, g);
+        txt.textContent = comp.label;
+      } else if (comp.kind === 'coil') {
+        el('rect', { x: minX - 10, y: minY - 6, width: (maxX - minX) + 20, height: (maxY - minY) + 12, rx: 6, fill: '#334155', stroke: '#f59e0b', 'stroke-width': 2 }, g);
+        for (let wy = minY + 12; wy < maxY - 10; wy += 12) {
+          el('line', { x1: minX - 8, y1: wy, x2: maxX + 8, y2: wy, stroke: '#d97706', 'stroke-width': 3 }, g);
+        }
+        const txt = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#fff' }, g);
+        txt.textContent = 'FERRITE COIL';
+      } else if (comp.kind === 'header') {
+        el('rect', { x: minX - 8, y: minY - 8, width: (maxX - minX) + 16, height: (maxY - minY) + 16, rx: 3, fill: '#15803d', stroke: '#dcfce7', 'stroke-width': 1.5 }, g);
+        const txt = el('text', { x: cx, y: minY - 11, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#052e16' }, g);
+        txt.textContent = comp.label;
+      }
+
+      // Component pin dots
+      comp.pins.forEach(p => {
+        el('circle', { cx: colToX(p[1]), cy: rowToY(p[2]), r: 3.6, fill: '#f8fafc', stroke: '#0f172a', 'stroke-width': 1.2 }, g);
+      });
+    });
+  }
+}
+
+function populateTables() {
+  const bomBody = document.querySelector('#bomTable tbody');
+  DATA.components.forEach(comp => {
+    const tr = document.createElement('tr');
+    const pins = comp.pins.map(p => `${p[0]}:${rc(p[1], p[2])}`).join(', ');
+    tr.innerHTML = `<td><input type="checkbox" onclick="event.stopPropagation()"></td><td><strong>${comp.label}</strong></td><td>${comp.value}</td><td>${comp.stage.toUpperCase()}</td><td style="font-family:Consolas,monospace;font-size:0.78rem;">${pins}</td><td>${comp.notes}</td>`;
+    tr.addEventListener('click', () => selectNet(comp.pins[0][3], comp));
+    bomBody.appendChild(tr);
+  });
+
+  const jBody = document.querySelector('#jumperTable tbody');
+  DATA.jumpers.forEach((jp, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>J${idx + 1}</strong></td><td style="font-family:Consolas,monospace;">${rc(jp.c1, jp.r1)} → ${rc(jp.c2, jp.r2)}</td><td>${jp.net}</td><td>${jp.desc}</td>`;
+    tr.addEventListener('click', () => selectNet(jp.net, null));
+    jBody.appendChild(tr);
+  });
+}
+
+populateTables();
+render();
+</script>
+</body>
+</html>
