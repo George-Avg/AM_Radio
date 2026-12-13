@@ -11,10 +11,11 @@ Radio/
 │   ├── perfboard_layout.html
 │   ├── schematic.html
 │   └── schematic.svg
-├── simulation/                # LTspice schematic + custom IC symbols & models
+├── simulation/                # LTspice schematic + custom IC & potentiometer models
 │   ├── AM_Radio.asc
 │   ├── LM386.asy / LM386.sub
-│   └── LM741.ASY / LM741.lib
+│   ├── LM741.ASY / LM741.lib
+│   └── potentiometer.asy / potentiometer.sub
 └── docs/
     └── Radio_instructions.pdf # Original lab assignment instructions
 ```

@@ -1,0 +1,10 @@
+* 3-Pin Linear Potentiometer Model for LTspice
+* Pins: 1 = Top, 2 = Wiper, 3 = Bottom
+* Parameters:
+*   Rtot  = total end-to-end resistance (default 10k)
+*   wiper = wiper position from 0.0 (Bottom) to 1.0 (Top)
+.subckt potentiometer 1 2 3 Rtot=10k wiper=0.5
+.param w = limit(wiper, 1e-4, 0.9999)
+Rtop 1 2 {Rtot*(1-w)}
+Rbot 2 3 {Rtot*w}
+.ends potentiometer
