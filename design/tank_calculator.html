@@ -26,6 +26,49 @@
     color: var(--text);
     line-height: 1.5;
   }
+  .top-nav {
+    background: var(--panel-dark);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+  .top-nav .brand {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top-nav .nav-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .top-nav .nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .top-nav .nav-link:hover {
+    color: var(--accent);
+    border-color: var(--border);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .top-nav .nav-link.active {
+    background: var(--accent);
+    color: #082f49;
+    border-color: var(--accent);
+  }
   header {
     padding: 16px 24px;
     background: var(--panel);
@@ -348,14 +391,21 @@
 </style>
 </head>
 <body>
+<nav class="top-nav" aria-label="Site navigation">
+  <a class="brand" href="../index.html">AM Radio · 729 kHz</a>
+  <div class="nav-items">
+    <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="perfboard_layout.html">Perfboard</a>
+    <a class="nav-link" href="schematic.html">Schematic</a>
+    <a class="nav-link active" href="tank_calculator.html">Tank Calc</a>
+    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/README.md">README ↗</a>
+    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">Design Guide ↗</a>
+  </div>
+</nav>
 <header>
   <div>
     <h1>RF Tank Tuning Calculator <span class="tag">AM / MW LC TANK</span></h1>
     <p>Enter measured <strong>L2 (µH)</strong>, <strong>C_pad (pF)</strong>, and your <strong>C_stray</strong> range to check exact <strong>C_var</strong> fit and tuning band.</p>
-  </div>
-  <div class="nav-links">
-    <a class="nav-btn" href="schematic.html">View Schematic</a>
-    <a class="nav-btn" href="perfboard_layout.html">Perfboard Layout</a>
   </div>
 </header>
 

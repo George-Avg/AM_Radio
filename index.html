@@ -8,6 +8,7 @@
   :root {
     --bg: #0f172a;
     --panel: #1e293b;
+    --nav-bg: #0b1220;
     --border: #334155;
     --text: #f1f5f9;
     --muted: #94a3b8;
@@ -22,10 +23,56 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+  }
+  .top-nav {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+  .top-nav .brand {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .top-nav .nav-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .top-nav .nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .top-nav .nav-link:hover {
+    color: var(--accent);
+    border-color: var(--border);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .top-nav .nav-link.active {
+    background: var(--accent);
+    color: #082f49;
+    border-color: var(--accent);
+  }
+  main {
     padding: 20px 16px 36px;
   }
   .wrap {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
   }
   .badge {
@@ -41,7 +88,7 @@
   }
   h1 {
     margin: 0 0 8px;
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     line-height: 1.25;
   }
   .lead {
@@ -49,17 +96,26 @@
     font-size: 0.92rem;
     color: var(--muted);
   }
+  .section-label {
+    margin: 22px 0 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .section-label:first-of-type { margin-top: 0; }
   .cards {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   a.tool {
     display: block;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 20px;
+    padding: 16px 18px;
     text-decoration: none;
     color: var(--text);
     transition: border-color 0.15s, transform 0.12s;
@@ -73,21 +129,25 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .tool-title {
-    font-size: 1.06rem;
+    font-size: 1.03rem;
     font-weight: 700;
     color: var(--accent);
   }
+  a.tool.doc-card .tool-title {
+    color: #4ade80;
+  }
   .tool-arrow {
     color: var(--muted);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
+    flex-shrink: 0;
   }
   .tool-desc {
     margin: 0;
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     color: #cbd5e1;
   }
   .specs {
@@ -100,26 +160,28 @@
     color: var(--muted);
   }
   .specs strong { color: var(--text); }
-  .footer-links {
-    margin-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.84rem;
-  }
-  .footer-links a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .footer-links a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
+<nav class="top-nav" aria-label="Site navigation">
+  <a class="brand" href="index.html">AM Radio · 729 kHz</a>
+  <div class="nav-items">
+    <a class="nav-link active" href="index.html">Home</a>
+    <a class="nav-link" href="design/perfboard_layout.html">Perfboard</a>
+    <a class="nav-link" href="design/schematic.html">Schematic</a>
+    <a class="nav-link" href="design/tank_calculator.html">Tank Calc</a>
+    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/README.md">README ↗</a>
+    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">Design Guide ↗</a>
+  </div>
+</nav>
+
+<main>
   <div class="wrap">
     <span class="badge">ERT PROTO PROGRAMMA · 729 kHz</span>
-    <h1>AM Radio Receiver — Lab Bench Tools</h1>
-    <p class="lead">Mobile-ready interactive layout, schematic, and tuning calculator for the <code>60×38</code> one-sided perfboard build.</p>
+    <h1>AM Radio Receiver — Lab Bench Hub</h1>
+    <p class="lead">Interactive layout, schematic, LC tank calculator, and engineering docs for the <code>60×38</code> one-sided perfboard build.</p>
 
+    <div class="section-label">Interactive Tools</div>
     <div class="cards">
       <a class="tool" href="design/perfboard_layout.html">
         <div class="tool-top">
@@ -142,18 +204,41 @@
           <span class="tool-title">RF Tank Tuning Calculator</span>
           <span class="tool-arrow">→</span>
         </div>
-        <p class="tool-desc">Plug in your measured L2 (µH), C_pad (pF), and C_stray range to see the exact C_var window, visual trimmer gauge, and nearest E12/E24 capacitors.</p>
+        <p class="tool-desc">Plug in measured L2 (µH), C_pad (pF), and your C_stray range to see the exact C_var window, visual trimmer gauge, and nearest E12/E24 capacitors.</p>
+      </a>
+    </div>
+
+    <div class="section-label">Documentation &amp; Files</div>
+    <div class="cards">
+      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio/blob/main/README.md">
+        <div class="tool-top">
+          <span class="tool-title">README — Project Overview &amp; Quick Start</span>
+          <span class="tool-arrow">↗</span>
+        </div>
+        <p class="tool-desc">Signal chain diagram, hardware specs, repository layout, and Git version history (rendered on GitHub).</p>
+      </a>
+
+      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">
+        <div class="tool-top">
+          <span class="tool-title">Complete Engineering &amp; Design Guide</span>
+          <span class="tool-arrow">↗</span>
+        </div>
+        <p class="tool-desc">Component-by-component breakdown, RF transformer &amp; single-supply math, LTspice guide, and Athens tuning tips (rendered on GitHub).</p>
+      </a>
+
+      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio">
+        <div class="tool-top">
+          <span class="tool-title">GitHub Repository (All Files &amp; LTspice)</span>
+          <span class="tool-arrow">↗</span>
+        </div>
+        <p class="tool-desc">Browse source files, LTspice simulation (<code>AM_Radio.asc</code> + custom symbols), and original lab instructions PDF.</p>
       </a>
     </div>
 
     <div class="specs">
       <strong>Quick Bench Specs:</strong> 10–12 V DC (9 V min) · <code>L2 ≈ 61t (~170 µH)</code> + <code>L1 = 8t</code> · <code>C_var = 10–60 pF</code> + required <code>C_pad = 240 pF</code> (alt <code>220 pF</code>) · <code>TL082</code> + <code>LM386</code> · <code>8 Ω / 0.5 W</code> speaker · 1 wire jumper (<code>J1: R19-C51 → R23-C51</code>).
     </div>
-
-    <div class="footer-links">
-      <a href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">Full Design Guide (GitHub)</a>
-      <a href="https://github.com/George-Avg/AM_Radio">GitHub Repository</a>
-    </div>
   </div>
+</main>
 </body>
 </html>
