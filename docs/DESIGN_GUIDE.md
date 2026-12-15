@@ -49,7 +49,7 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 
 ---
 
-### Stage 3 — Dual-Stage Audio Pre-Amplifier (`Cols 19–28` on Perfboard)
+### Stage 3 — Dual-Stage Audio Pre-Amplifier (`Cols 19–36` on Perfboard)
 
 | Ref | Value (Alternatives) | What It Does & Why This Value Was Chosen |
 | :--- | :--- | :--- |
@@ -60,11 +60,11 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 | **`R5`** | **`47 kΩ`** | **DC reference resistor for `TL082B` Pin 5.** Biases `Pin 5` (`+`) to **`VREF` (`+Vs/2`)** (also balances input bias currents if an `LM741` is used). Its `6`-hole (`15.2 mm`) body naturally bridges over the `0 V` Row `R21` bus to reach Row `R23` (`VREF`). |
 | **`U1` (`TL082B`)** | `TL082` / `TL072` Pins 5, 6, 7 (Power: Pin 8 `+Vs`, Pin 4 `0 V`) | **Inverting audio amplifier (`Gain = −10`).** Amplifies millivolt-level audio from the buffer up to hundreds of millivolts before volume control. Output Pin 7 swings symmetrically around **`VREF` (`+5 V` on a `10 V` supply)**. |
 | **`C3`** | **`22 µF`** electrolytic (`+` on `TL082` Pin 7) | **Inter-stage DC-blocking capacitor.** Completely removes the `+Vs/2` DC offset sitting on `TL082` Pin 7 so the volume pot (`RV1`) and `LM386` receive pure AC audio centered at **`0 V` (`GND_PWR`)**. Polarity (`+` on Pin 7, `−` on `RV1`) is always forward-biased (`+5 V → 0 V`). |
-| **`RV1`** | **`10 kΩ` potentiometer** *(opt: Log `A10K`)* | **Audio volume control.** Acts as an adjustable voltage divider referenced to **`0 V` (`GND_PWR`)**, matching the `LM386`'s `0 V`-referenced input (`±0.4 V` max input spec). |
+| **`RV1`** | **`10 kΩ` potentiometer** *(upright `16 mm` `R16148` THT; opt: Log `A10K`)* | **Audio volume control.** Acts as an adjustable voltage divider referenced to **`0 V` (`GND_PWR`)**, matching the `LM386`'s `0 V`-referenced input (`±0.4 V` max input spec). Solder upright along `Row R15` (`C30=CCW/GND`, `C32=WIPER`, `C34=CW+/TOP`) with the **shaft pointing DOWN** toward the bottom of the board so turning **clockwise increases volume**. |
 
 ---
 
-### Stage 4 — Audio Power Amplifier & Speaker (`Cols 30–42` on Perfboard)
+### Stage 4 — Audio Power Amplifier & Speaker (`Cols 38–51` on Perfboard)
 
 | Ref | Value (Alternatives) | What It Does & Why This Value Was Chosen |
 | :--- | :--- | :--- |
@@ -80,12 +80,12 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 
 ---
 
-### Stage 5 — Single-Supply Power & Isolated `VREF` Rail Splitter (`Cols 44–49` on Perfboard)
+### Stage 5 — Single-Supply Power & Isolated `VREF` Rail Splitter (`Cols 54–68` on Perfboard)
 
 | Ref | Value (Alternatives) | What It Does & Why This Value Was Chosen |
 | :--- | :--- | :--- |
 | **`J_PWR`** | **`10–12 V` DC IN** (`9 V` battery min) | Single DC power input (`+` to `+Vs`, `−` to `0 V GND_PWR`). |
-| **`R8`, `RV2`, `R9`** | **`100 kΩ` + `10 kΩ` trimmer + `100 kΩ`** | **Half-supply voltage divider** creating **`VREF = +Vs/2`** (`+5.0 V` on `10 V`, `+6.0 V` on `12 V`) while drawing only `~50 µA` of quiescent current. (`RV2` lets you trim `VREF` to exact half-supply, though even omitting `RV2` works within ±0.3 V.) |
+| **`R8`, `RV2`, `R9`** | **`100 kΩ` + `10 kΩ` pot/trimmer + `100 kΩ`** | **Half-supply voltage divider** creating **`VREF = +Vs/2`** (`+5.0 V` on `10 V`, `+6.0 V` on `12 V`) while drawing only `~50 µA` of quiescent current. (`RV2` stands upright along `Row R15`, `C56/C58/C60`, with **shaft pointing DOWN** so CW raises `VREF` — even omitting `RV2` works within ±0.3 V.) |
 | **`C10`, `C11`** | **`2 × 100 µF`** *(alt: `220 µF`)* | **Virtual-ground AC stiffness capacitors.** Hold `VREF` rock-steady (`0 Ω` AC impedance to both `+Vs` and `0 V` at audio frequencies) so the two `TL082` op-amp stages never cross-talk through their bias network. |
 
 ---
@@ -117,8 +117,8 @@ In v2, the RF tank and detector returned to `VREF (+Vs/2)`. That created a hidde
 - Therefore, **`10 V`** on an adjustable bench supply is the exact sweet spot satisfying both datasheets simultaneously, while **`12 V`** fixed supplies and fresh **`9 V` batteries** (`±4.5 V`) also work reliably in practice.
 
 ### 3.5 Perfboard Layout Optimizations (Only 1 Wire Jumper!)
-- **U-shaped `0 V` (`GND_PWR`) perimeter** on Row `R3` (top) → Col `49` (right edge) → Row `R21` (full-width bottom), with `+Vs` just inside on Row `R5`: puts `LM386` Pin 6, `C7`, `C12`, `R8`, and `C10` directly onto `+Vs` and `0 V` with **zero jumpers**.
-- **Horizontal/bridging resistor spans (`≥ 4 holes / 10.16 mm`)**: every single resistor (`R1`–`R9`) lies completely flat, and `R2`, `R3`, `R5`, `R6` use their own insulated bodies to hop over traces underneath — leaving **only ONE top-side wire jumper (`J1: R19-C45 → R23-C45`)** on the entire 33-component board!
+- **U-shaped `0 V` (`GND_PWR`) perimeter** on Row `R3` (top) → Col `68` (right edge) → Row `R21` (full-width bottom), with `+Vs` just inside on Row `R5`: puts `LM386` Pin 6, `C7`, `C12`, `R8`, and `C10` directly onto `+Vs` and `0 V` with **zero jumpers**.
+- **Horizontal/bridging resistor spans (`≥ 4 holes / 10.16 mm`)**: every single resistor (`R1`–`R9`) lies completely flat, and `R2`, `R3`, `R5`, `R6` use their own insulated bodies to hop over traces underneath — leaving **only ONE top-side wire jumper (`J1: R19-C63 → R23-C63`)** on the entire 33-component board!
 
 ---
 
@@ -148,14 +148,14 @@ The simulation in [simulation/AM_Radio.asc](../simulation/AM_Radio.asc) mirrors 
 1. **Stage 1 — Power Buses & `VREF` Splitter (Leave ICs OUT of sockets):**
    Solder the `0 V`, `+Vs`, and `VREF` buses, `R8`, `RV2`, `R9`, `C10`, `C11`, and jumper `J1`. Apply `10–12 V` DC and verify with a multimeter (black probe on Row `R21` `0 V`): `VREF` (Row `R23`) = **`+Vs / 2`**.
 2. **Stage 2 — `LM386` Power Amplifier:**
-   Solder `U2` socket and surrounding parts with `JP_G` **OPEN (Gain = 20)**. Insert `LM386`, connect the `8 Ω / 0.5 W` speaker, power on, and touch Pin 3 (`R14-C35`) with a finger/screwdriver — you should hear a clean `50 Hz` hum. Close `JP_G` to verify Gain = `200`.
+   Solder `U2` socket and surrounding parts with `JP_G` **OPEN (Gain = 20)**. Insert `LM386`, connect the `8 Ω / 0.5 W` speaker, power on, and touch Pin 3 (`R14-C43`) with a finger/screwdriver — you should hear a clean `50 Hz` hum. Close `JP_G` to verify Gain = `200`.
 3. **Stage 3 — `TL082` Pre-Amplifier:**
    Solder `U1` socket and `R2`, `R3`, `R4`, `R5`, `C3`, `RV1`. Insert `TL082`, power on, verify Pin 1 and Pin 7 sit quietly at `VREF (+Vs/2)`, turn up `RV1`, and touch Pin 3 (`R14-C23`) for loud hum.
 4. **Stage 4 — Ferrite Rod & Detector:**
    Zip-tie the `4.2 cm` ferrite rod vertically along Cols `6–7`. **Scrape the enamel cleanly off all 4 copper wire tips** before soldering (`L2`: `R9-C8` & `R15-C8`; `L1`: `R17-C6` & `R19-C6`). Install `C_var`, `D1` (cathode band down), `R1`, `C1`, `C2`, and optional `C_pad` (`22 pF`/`33 pF`).
 
 ### DIY Connector Tips (No Screw Terminals Needed)
-- **Bench Supply:** Bend two stiff leftover component legs into small U-shaped loops soldered onto `R3-C48` (`0 V`) and `R5-C48` (`+Vs`) (or move `0 V` clip to `R21-C49` so bulky alligator clips can't touch).
+- **Bench Supply:** Bend two stiff leftover component legs into small U-shaped loops soldered onto `R3-C67` (`0 V`) and `R5-C67` (`+Vs`) (or move `0 V` clip to `R21-C68` so bulky alligator clips can't touch).
 - **Battery / Speaker Wires:** Weave insulated wire up and down through two unused edge holes (strain relief) before soldering the stripped tip so tugging never peels copper pads off the perfboard.
 
 ### Tuning in Athens (Daytime & Nighttime)
