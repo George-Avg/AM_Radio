@@ -60,7 +60,8 @@ Radio/
 ├── design/                            # Final V4 hardware design files
 │   ├── perfboard_layout.html          # Interactive 60x38 perfboard layout (Top & Mirrored Bottom views)
 │   ├── schematic.html                 # Printable schematic viewer
-│   └── schematic.svg                  # Standalone vector circuit schematic
+│   ├── schematic.svg                  # Standalone vector circuit schematic
+│   └── tank_calculator.html           # Interactive LC tank calculator (L2, C_pad, C_stray -> C_var)
 └── simulation/                        # LTspice simulation & custom symbols/models
     ├── AM_Radio.asc                   # Verified V4 LTspice schematic (ERT 729 kHz)
     ├── LM386.asy / LM386.sub          # Datasheet-style LM386 triangle symbol + subcircuit
@@ -75,7 +76,8 @@ Radio/
 1. **Read the Deep Dive:** Open [docs/DESIGN_GUIDE.md](docs/DESIGN_GUIDE.md) for a plain-English + mathematical explanation of **what every single component does** and **why each engineering choice was made**.
 2. **Inspect the Schematic:** Open [design/schematic.html](design/schematic.html) (or [design/schematic.svg](design/schematic.svg)) in any browser to view or print.
 3. **Solder the Perfboard:** Open [design/perfboard_layout.html](design/perfboard_layout.html) in a browser — toggle **Top View** and **Mirrored Bottom View**, click any component or wire to highlight its full electrical net, and follow the 4-stage build & test checklist.
-4. **Run the LTspice Simulation:** Open [simulation/AM_Radio.asc](simulation/AM_Radio.asc) in LTspice and click **Run** (all custom `.asy`, `.sub`, and `.lib` files live in `simulation/` so models load automatically). Press **`Ctrl + L`** after running to read `Vref_dc`, `Vspk_rms`, and `Pspk_mW`.
+4. **Calculate Tank Values:** Open [design/tank_calculator.html](design/tank_calculator.html) in a browser to plug in any measured `L2` (`µH`), `C_pad` (`pF`), and `C_stray` range and immediately see the required `C_var` window, visual trimmer fit gauge, and nearest standard E12/E24 `C_pad` recommendations.
+5. **Run the LTspice Simulation:** Open [simulation/AM_Radio.asc](simulation/AM_Radio.asc) in LTspice and click **Run** (all custom `.asy`, `.sub`, and `.lib` files live in `simulation/` so models load automatically). Press **`Ctrl + L`** after running to read `Vref_dc`, `Vspk_rms`, and `Pspk_mW`.
 
 ---
 
