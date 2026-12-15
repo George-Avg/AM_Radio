@@ -31,10 +31,10 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 | Ref | Value (Alternatives) | What It Does & Why This Value Was Chosen |
 | :--- | :--- | :--- |
 | **`J_ANT`** | 2-pin terminal / wire loops | Connects the external wire or building rooftop antenna to `L1` and its return to **true `0 V` (`GND_PWR`)**. |
-| **`L1`** | **`8 turns`** (`~12.5 µH`, on `1.0 × 4.5 cm` ferrite rod, side-by-side next to `L2`) | **Primary antenna coupling coil.** Transfers energy magnetically into `L2` while isolating the tank from antenna damping and stray capacitance (explained in Section 3.1). `8 turns` is ideal for a strong building antenna while still working on a `3–5 m` indoor wire. |
-| **`L2`** | **`~61 turns`** (measured **`≈ 730 µH`** on `1.0 × 4.5 cm` ferrite rod) | **Secondary resonant inductor & built-in magnetic antenna.** Forms the parallel LC tank with `C_var` (selecting `729 kHz`) AND acts as the step-up secondary winding ($n = N_2 / N_1 \approx 61/8 \approx 7.6\times$ voltage boost). Its bottom (cold) end sits next to `L1` and connects to `0 V`. |
-| **`C_var`** | **`10–60 pF`** (purple trimmer) | **Station tuning capacitor.** Together with `L2` (`730 µH`), sets the resonant frequency:<br>$$f_0 = \frac{1}{2\pi\sqrt{L_2 \cdot C_{\text{total}}}} \implies C_{\text{total}} = \frac{1}{(2\pi f_0)^2 L_2}$$<br>For `729 kHz` and `730 µH`, **$C_{\text{total}} \approx 65.3\text{ pF}$**. Subtracting `~10–15 pF` stray board/coil capacitance gives $C_{\text{var}} \approx 53\text{ pF}$ (without `C_pad`) or `~31 pF` (dead-center with `C_pad = 22 pF`). |
-| **`C_pad`** | **`22 pF` / `33 pF`** *(optional)* | **Parallel padding capacitor.** Soldered in parallel with `C_var` if `729 kHz` falls too close to the upper stop of the `10–60 pF` trimmer (`C_pad = 22 pF` shifts the tuning band to `~610–890 kHz`, placing ERT `729 kHz` right in the middle of `C_var`). |
+| **`L1`** | **`8 turns`** (`≈ 2.9 µH`, on `1.0 × 4.5 cm` ferrite rod, side-by-side next to `L2`) | **Primary antenna coupling coil.** Transfers energy magnetically into `L2` while isolating the tank from antenna damping and stray capacitance (explained in Section 3.1). With `L2 ≈ 170 µH`, $L_1 \approx 170\ \mu\text{H} \times (8/61)^2 \approx 2.9\ \mu\text{H}$ (`X_L1 ≈ 13.4 Ω` at `729 kHz`) — `8 turns` hits the sweet spot for peak voltage gain on both a `50 Ω` lab generator (`~8.5×`) and a `500 Ω` building/wire antenna (`~2.9×`), so no rewinding is needed. |
+| **`L2`** | **`~61 turns`** (measured **`≈ 170 µH`** on `1.0 × 4.5 cm` ferrite rod) | **Secondary resonant inductor & built-in magnetic antenna.** Forms the parallel LC tank with `C_var + C_pad` (selecting `729 kHz`) AND acts as the step-up secondary winding ($n = N_2 / N_1 \approx 61/8 \approx 7.6\times$). Its bottom (cold) end sits next to `L1` and connects to `0 V`. |
+| **`C_var`** | **`10–60 pF`** (purple trimmer) | **Station fine-tuning capacitor.** Together with `L2` (`170 µH`) and `C_pad`, sets the resonant frequency:<br>$$f_0 = \frac{1}{2\pi\sqrt{L_2 \cdot C_{\text{total}}}} \implies C_{\text{total}} = \frac{1}{(2\pi f_0)^2 L_2}$$<br>For `729 kHz` and `170 µH`, **$C_{\text{total}} \approx 280.4\text{ pF}$**. Because `C_var` (`10–60 pF`) + `~12 pF` stray capacitance only reaches `22–72 pF` (`1.44–2.60 MHz`), a fixed **`C_pad`** in parallel is **required** to bring the band down to `729 kHz`. |
+| **`C_pad`** | **`240 pF`** *(alt: **`220 pF`**; **REQUIRED**)* | **Fixed parallel padding capacitor** (C0G/NP0 ceramic or silver-mica). Soldered directly in parallel with `C_var` so the `170 µH` tank resonates at `729 kHz` (assuming `~12 pF` stray capacitance):<br>• **`240 pF`** (ideal E24, or `2×120 pF` / `220 pF + 22 pF` in parallel): tunes **`691–754 kHz`**, landing ERT `729 kHz` dead-center at **`C_var ≈ 28 pF`**.<br>• **`220 pF`** (common E12): tunes **`714–785 kHz`**, landing ERT `729 kHz` cleanly at **`C_var ≈ 48 pF`**.<br>• **Avoid `270 pF`**: tunes `660–714 kHz` and misses `729 kHz` too low. |
 
 ---
 
@@ -76,7 +76,7 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 | **`C12`** | **`100 µF`** electrolytic *(optional — mainly for 9 V battery)* | **Local low-frequency bulk reservoir cap** (`+Vs` to `0 V` right at `LM386`). When driving speaker peaks on a battery (which has high internal resistance), `C12` supplies sudden current bursts so the supply voltage doesn't dip and cause **"motorboating"** (*putt-putt-putt* oscillation). |
 | **`C8`, `R7`** | **`0.05 µF` (`47 nF`) + `10 Ω`** | **Zobel stability network** from `LM386` Pin 5 to `0 V`. Speakers are inductive (their impedance rises at high frequencies), which can make the `LM386` oscillate ultrasonically. At high frequencies `C8` shorts `R7` (`10 Ω`) across the output, keeping the amplifier unconditionally stable. |
 | **`C9`** | **`220 µF`** *(orig. PDF `250 µF`)* | **Speaker DC-blocking capacitor (`+` to Pin 5, `−` to Speaker).** Blocks the `+Vs/2` (`+5 V`) DC voltage on Pin 5 so DC current cannot burn out the `8 Ω` voice coil. High-pass cutoff into `8 Ω` is $f_{hp} = \frac{1}{2\pi \cdot 8\ \Omega \cdot 220\ \mu\text{F}} \approx \mathbf{90\text{ Hz}}$ — ideal for a small `0.5 W` radio speaker. |
-| **`SPK`** | **`8 Ω / 0.5 W`** loudspeaker | Converts the amplified AC audio power (`~170 mW` RMS in simulation) into sound. |
+| **`SPK`** | **`8 Ω / 0.5 W`** loudspeaker | Converts the amplified AC audio power into clean room-filling sound (well within the `500 mW` speaker rating). |
 
 ---
 
@@ -95,8 +95,8 @@ Notice that the **outline ("envelope")** of the fast `729 kHz` wave literally tr
 ### 3.1 Why Use a Two-Winding Ferrite-Rod RF Transformer (`L1 = 8t`, `L2 ≈ 61t`)?
 The `L1`/`L2` ferrite-rod assembly pulls **six simultaneous jobs** in this receiver:
 
-1. **Forms the RLC resonant band-pass filter (`L2` + `C_var`):** `L2` (`~730 µH`) pairs with `C_var` (and optional `C_pad`) to create the parallel RLC resonant tank that selects **`729 kHz`** ($f_0 = \frac{1}{2\pi\sqrt{L_2 C_{\text{total}}}}$) and rejects neighboring stations.
-2. **Impedance matching (preserves selectivity / $Q$):** In a parallel RLC tank, sharpness is $Q = R_p / (\omega_0 L_2)$ and tuning bandwidth is $\Delta f = f_0 / Q$. At `729 kHz`, $\omega_0 L_2 \approx 3.34\text{ k}\Omega$. A low-impedance antenna (`50–500 Ω`) wired directly across `L2` drains energy out of the tank every cycle, dragging $R_p$ down and flattening the tuning peak completely. Through `L1` ($n = N_2 / N_1 \approx 61/8 \approx 7.6$), the antenna's impedance reflects across `L2` scaled by **$n^2 \approx 58\times$** ($R_p = n^2 R_{\text{ant}}$, so `500 Ω` looks like `~29 kΩ` — right alongside `R1 = 47 kΩ`), keeping a tall, narrow tuning peak.
+1. **Forms the RLC resonant band-pass filter (`L2` + `C_var` + `C_pad`):** `L2` (`≈ 170 µH`) pairs with `C_var` (`10–60 pF`) and required `C_pad` (`240 pF`, alt `220 pF`) to create the parallel RLC resonant tank (`C_total ≈ 280.4 pF`) that selects **`729 kHz`** ($f_0 = \frac{1}{2\pi\sqrt{L_2 C_{\text{total}}}}$) and rejects neighboring stations.
+2. **Impedance matching (preserves selectivity / $Q$):** In a parallel RLC tank, sharpness is $Q = R_p / (\omega_0 L_2)$ and tuning bandwidth is $\Delta f = f_0 / Q$. At `729 kHz`, $\omega_0 L_2 \approx 779\ \Omega$ — which actually means `R1 = 47 kΩ` loads the tank **`4.3×` less** than a `730 µH` coil, giving an even sharper, cleaner resonant peak! A low-impedance antenna (`50–500 Ω`) wired directly across `L2` would still drag $R_p$ down and flatten the peak completely. Through `L1` ($n = N_2 / N_1 \approx 61/8 \approx 7.6$), the antenna's impedance reflects across `L2` scaled by **$n^2 \approx 58\times$** (`50 Ω` reflects to `~2.9 kΩ`, `500 Ω` to `~29 kΩ`), hitting peak RF voltage gain (`~8.5×` on `50 Ω`, `~2.9×` on `500 Ω`) while keeping selectivity sharp.
 3. **Passive RF voltage step-up (before the diode):** Because there is no active RF amplifier before `D1`, the germanium diode needs as much RF voltage as possible to turn on cleanly (`~0.2–0.3 V`). `L1 → L2` acts as a step-up transformer ($n \approx 7.6\times$) on top of the tank's resonant $Q$ boost.
 4. **Isolates stray antenna capacitance (stable tuning):** A long wire or building antenna adds `50–300 pF` of unpredictable capacitance — bigger than your whole `10–60 pF` trimmer. Through `L1`, that capacitance reflects into `L2` **divided by $n^2 \approx 58\times$** (`100 pF` looks like only `~1.7 pF`), keeping tuning steady across different antennas — especially on a **building rooftop antenna**.
 5. **DC & static-discharge isolation:** Because `L1` and `L2` couple only magnetically (no direct wire connection), `L1` gives outdoor static charges and `50 Hz` pickup a safe DC path straight to `0 V` (`GND_PWR`) instead of hitting `D1` or `TL082`.
@@ -133,17 +133,17 @@ The simulation in [simulation/AM_Radio.asc](../simulation/AM_Radio.asc) mirrors 
 
 ### SPICE Directives Explained
 - **`.tran 0 25m 20m 0.05u`**: Simulates `25 ms` total, skips saving the first `20 ms` (allowing `C2 · R2 = 4.7 ms` to reach complete DC steady state), and records `20–25 ms` (`5` cycles of `1 kHz` audio) with `0.05 µs` max timestep (`~27` samples per `729 kHz` carrier cycle so narrow diode conduction peaks are never aliased).
-- **`K1 L1 L2 0.7`**: Couples `L1` (`12.5 µH`, 8t) and `L2` (`730 µH`, ~61t) with realistic side-by-side ferrite coupling `k = 0.7`.
-- **`.param Vs_val=10 Rant=500 Cvar=43p Cpad=22p vol=0.008`**:
+- **`K1 L1 L2 0.7`**: Couples `L1` (`2.9 µH`, 8t) and `L2` (`170 µH`, ~61t) with realistic side-by-side ferrite coupling `k = 0.7`.
+- **`.param Vs_val=10 Rant=500 Cvar=40p Cpad=240p vol=0.008`**:
   - Change **`Rant=500`** (wire/building antenna) to **`Rant=50`** to model a stiff `50 Ω` lab RF generator.
-  - **`Cvar=43p` + `Cpad=22p` = `65 pF`** tunes the `730 µH` tank directly to **ERT `729 kHz`**.
+  - **`Cvar=40p` + `Cpad=240p` = `280 pF`** tunes the `170 µH` tank directly to **ERT `729 kHz`** in LTspice (on the physical perfboard, `~12 pF` of stray capacitance shifts the peak to `Cvar ≈ 28 pF` with `Cpad = 240 pF`, or `Cvar ≈ 48 pF` with `Cpad = 220 pF`).
 - **`.model D_1N34A D(...)`**: Models a real Germanium diode (`~0.2–0.3 V` forward drop, `0.5 pF` junction capacitance).
 - **`.options cshunt=1p gmin=1e-10 reltol=0.002 trtol=1`**: Prevents ideal-diode timestep stalls inside the `LM741`/`LM386` macro-models while preserving accurate RF peak detection.
 - **`.meas` statements** (view via **`Ctrl + L`** after running):
-  - `Vref_dc`: **`4.994 V`** (confirms exact half-supply on `10 V`)
-  - `Vspk_rms`: **`1.164 V`** RMS across the `8 Ω` speaker
-  - `Pspk_mW`: **`169.3 mW`** (`0.17 W` — loud, clean, well below the `500 mW` speaker rating)
-- **`.step param Cvar 10p 60p 10p`** *(commented blue by default)*: Right-click → **SPICE directive** to sweep `C_var` across its full `10–60 pF` range and observe the `729 kHz` resonance peak directly around `40–43 pF`.
+  - `Vref_dc`: confirms exact half-supply (`≈ 5.0 V` on `10 V`)
+  - `Vspk_rms`: RMS AC audio voltage across the `8 Ω` speaker
+  - `Pspk_mW`: average audio power in mW delivered to the `8 Ω` speaker (adjust `vol` to stay comfortably below the `500 mW` speaker rating and unclipped)
+- **`.step param Cvar 10p 60p 10p`** *(commented blue by default)*: Right-click → **SPICE directive** to sweep `C_var` across its full `10–60 pF` range and observe the `729 kHz` resonance peak directly around `40 pF` (with `Cpad = 240p`).
 
 ---
 
@@ -157,7 +157,7 @@ The simulation in [simulation/AM_Radio.asc](../simulation/AM_Radio.asc) mirrors 
 3. **Stage 3 — `TL082` Pre-Amplifier:**
    Solder `U1` socket and `R2`, `R3`, `R4`, `R5`, `C3`, `RV1`. Insert `TL082`, power on, verify Pin 1 and Pin 7 sit quietly at `VREF (+Vs/2)`, turn up `RV1`, and touch Pin 3 (`R14-C23`) for loud hum.
 4. **Stage 4 — Ferrite Rod & Detector:**
-   Zip-tie the `1.0 × 4.5 cm` ferrite rod vertically centered along Col `6` (Cols `4–8`, Rows `R3–R20`). **Scrape the enamel cleanly off all 4 copper wire tips** before soldering (`L2`: `R9-C8` & `R15-C8`; `L1`: `R17-C5` & `R19-C5`). Install `C_var`, `D1` (cathode band down), `R1`, `C1`, `C2`, and optional `C_pad` (`22 pF`/`33 pF`).
+   Zip-tie the `1.0 × 4.5 cm` ferrite rod vertically centered along Col `6` (Cols `4–8`, Rows `R3–R20`). **Scrape the enamel cleanly off all 4 copper wire tips** before soldering (`L2`: `R9-C8` & `R15-C8`; `L1`: `R17-C5` & `R19-C5`). Install `C_var`, **required `C_pad` (`240 pF`, alt `220 pF`)**, `D1` (cathode band down), `R1`, `C1`, and `C2`.
 
 ### DIY Connector Tips (No Screw Terminals Needed)
 - **Bench Supply:** Bend two stiff leftover component legs into small U-shaped loops soldered onto `R3-C55` (`0 V`) and `R5-C55` (`+Vs`) (or move `0 V` clip to `R21-C56` so bulky alligator clips can't touch).
@@ -165,5 +165,5 @@ The simulation in [simulation/AM_Radio.asc](../simulation/AM_Radio.asc) mirrors 
 
 ### Tuning in Athens (Daytime & Nighttime)
 - **Primary Daytime & Nighttime Station:** **ERT Proto Programma / ERT News on `729 kHz`** (Agios Stefanos transmitter).
-- **Nighttime Skywave (`600–1260 kHz`):** After sunset, Romania (`603 kHz`, `1152 kHz`), Bulgaria (`576 kHz` with `C_pad = 33 pF`), Turkey, Egypt, and Cyprus come in strongly.
+- **Tuning Window & Nighttime Skywave:** With `L2 ≈ 170 µH` and `C_pad = 240 pF` (or `220 pF`), the `10–60 pF` trimmer gives fine, stable tuning across **`~691–754 kHz`** (or **`~714–785 kHz`** with `220 pF`), locked right onto ERT `729 kHz` with nearby nighttime regional channels also reachable. (To explore higher MW stations like `981–1260 kHz`, swap `C_pad` to a smaller value such as `100 pF` or use a `2-pin` socket for `C_pad`.)
 - **Noise Reduction:** Keep away from laptop chargers, LED drivers, and routers (or test near a window/balcony on a `9 V` battery). Start with **`RV1` low** when connecting to the building rooftop antenna!

@@ -23,7 +23,7 @@ Modern digital radios hide all RF and analog physics inside a single black-box D
 
 ```mermaid
 flowchart LR
-    ANT["Antenna<br/>(Building or 3–10 m wire)"] --> L1L2["RF Transformer<br/>L1 (8t) : L2 (~61t, 730 µH)<br/>+ C_var (10–60 pF) + C_pad"]
+    ANT["Antenna<br/>(Building or 3–10 m wire)"] --> L1L2["RF Transformer<br/>L1 (8t, ~2.9 µH) : L2 (~61t, 170 µH)<br/>+ C_var (10–60 pF) + C_pad (240 pF)"]
     L1L2 --> DET["Envelope Detector<br/>Ge Diode D1 + R1 (47 kΩ)<br/>+ C1 (1000 pF) + C2 (100 nF)"]
     DET --> U1A["Buffer<br/>TL082A (Gain = +1)<br/>Biased at VREF"]
     U1A --> U1B["Pre-Amp<br/>TL082B (Gain = -10)<br/>R3=1 kΩ, R4=10 kΩ"]
@@ -34,18 +34,18 @@ flowchart LR
 
 ---
 
-## Key Hardware Specifications (`v4.1`)
+## Key Hardware Specifications (`main`)
 
 | Parameter | Specification |
 | :--- | :--- |
 | **Target Broadcast** | **ERT Proto Programma (Athens AM/MW)** — **`f₀ = 729 kHz`** |
-| **RF Transformer (`T1`)** | `1.0 × 4.5 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 730 µH)`** + **`L1 = 8 turns`** side-by-side |
-| **Tuning Tank** | `C_var = 10–60 pF` trimmer + optional `C_pad = 22 pF / 33 pF` (`C_total ≈ 65.3 pF` at `729 kHz`) |
+| **RF Transformer (`T1`)** | `1.0 × 4.5 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 170 µH)`** + **`L1 = 8 turns (≈ 2.9 µH)`** side-by-side |
+| **Tuning Tank** | `C_var = 10–60 pF` trimmer + **required `C_pad = 240 pF`** (alt: `220 pF`) (`C_total ≈ 280.4 pF` at `729 kHz`; tunes `691–754 kHz` with `240 pF` or `714–785 kHz` with `220 pF`) |
 | **Pre-Amplifier (`U1`)** | `TL082` / `TL072` dual JFET op-amp (`LM741` used in LTspice) — Buffer (`+1`) + Inverting Amp (`−10`) |
 | **Power Amplifier (`U2`)** | `LM386` — Gain `20` (jumper `JP_G` open) or `200` (`JP_G` closed) driving `8 Ω / 0.5 W` speaker |
 | **Power Supply** | Single **`10–12 V`** DC input (`9 V` battery min), `GND_PWR (0 V)` + isolated `VREF (+Vs/2)` |
 | **Perfboard Layout** | `9.8 × 15.5 cm` (`60 × 38` holes, one-sided, `2.54 mm` grid), **33 parts (opt. `5 mm` `RV2`), 1 top-side jumper (`J1`)**, upright `16 mm` `RV1` |
-| **Verified LTspice Output** | `Vref_dc = 4.994 V`, `Vspk_rms = 1.164 V`, `Pspk = 169.3 mW` (clean unclipped `1 kHz` audio) |
+| **LTspice Simulation** | `10 V` single supply, `729 kHz` AM carrier (`80%` mod @ `1 kHz`), `L2 = 170 µH` / `C_pad = 240 pF` / `C_var = 40 pF`; `Ctrl + L` reports `Vref_dc` (`≈ 5.0 V`), `Vspk_rms`, and `Pspk_mW` |
 
 ---
 
@@ -89,6 +89,7 @@ Every stage of the engineering iteration is preserved cleanly in Git history:
 | **`v2`** | Fixed critical single-supply bug (removed `LM386` load from the `100 kΩ` virtual-ground divider), added anti-oscillation decoupling (`C12`) & `JP_G` gain jumper, realistic `5.08 mm` footprints, and created textbook SVG schematic. |
 | **`v3`** | Moved RF tank & detector from `VREF` to **true `0 V` (`GND_PWR`)** for lab oscilloscope/building-antenna safety; swapped Row `A`/`C` to cut wire jumpers down to **just 1 (`J1`)**; fixed `R4` to a flat 4-hole span; upgraded `C1` to `1000 pF` primary; scaled to exact `70 × 38` (`9.7 × 15.7 cm`) board + optional `C_pad`. |
 | **`v4`** | Locked in measured coil specs (**`L2 ≈ 61t / ≈ 730 µH`**, **`L1 = 8t`** on `4.2 cm` ferrite rod), ERT **`729 kHz`** target, and LaTeX-style vector tuning equations on the schematic. |
-| **`v4.1` / `main`** | Synced LTspice simulation to V4 (`729 kHz` carrier, `{Rant}` antenna parameter, `0.05 µs` timestep, custom 3-pin `potentiometer` symbol, datasheet-style `LM386` triangle symbol with zero floating pins) and added full documentation. |
+| **`v4.1`** | Synced LTspice simulation to V4 (`729 kHz` carrier, `{Rant}` antenna parameter, `0.05 µs` timestep, custom 3-pin `potentiometer` symbol, datasheet-style `LM386` triangle symbol with zero floating pins) and added full documentation. |
+| **`main`** | Updated perfboard to actual `60 × 38` (`9.8 × 15.5 cm`) board, `1.0 × 4.5 cm` ferrite rod, upright `16 mm` `RV1`, and optional `5 mm` `RV2`; corrected tank, schematic, LTspice, and docs to measured **`L2 ≈ 170 µH`** (`L1 ≈ 2.9 µH`) with **required `C_pad = 240 pF`** (alt: `220 pF`) for ERT `729 kHz`. |
 
 *(Switch to any historical revision locally with `git checkout v1` / `v2` / `v3` / `v4` / `v4.1`.)*
