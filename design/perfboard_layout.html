@@ -12,29 +12,35 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
   header { padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-  header h1 { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+  header h1 { margin: 0; font-size: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .v3-tag { background: #38bdf8; color: #082f49; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.04em; }
   header p { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  button, .toggle { background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  button:hover, .toggle:hover { border-color: var(--accent); }
+  button, .toggle, a.nav-btn { background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  button:hover, .toggle:hover, a.nav-btn:hover { border-color: var(--accent); color: var(--accent); }
   button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
   main { padding: 18px 24px; max-width: 1540px; margin: 0 auto; }
-  .board-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+  .board-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-width: 0; }
+  .board-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
   .board-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 0.81rem; color: #cbd5e1; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .board-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .zoom-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .zoom-bar span { font-size: 0.78rem; color: var(--muted); margin-right: 2px; }
+  .zoom-bar button { padding: 4px 10px; font-size: 0.78rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.81rem; color: #cbd5e1; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .swatch { width: 13px; height: 13px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
-  svg#board { display: block; margin: 0 auto; background: #c9a66b; border-radius: 8px; box-shadow: inset 0 0 0 3px #8a6b38, 0 8px 24px rgba(0,0,0,0.45); }
+  svg#board { display: block; margin: 0 auto; width: 100%; max-width: 1390px; height: auto; background: #c9a66b; border-radius: 8px; box-shadow: inset 0 0 0 3px #8a6b38, 0 8px 24px rgba(0,0,0,0.45); }
   .inspector { margin-top: 12px; padding: 12px 16px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-  .inspector .badge { background: #1e293b; border: 1px solid #22c55e; color: #4ade80; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-top: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .inspector .badge { background: #1e293b; border: 1px solid #22c55e; color: #4ade80; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; max-width: 100%; white-space: normal; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; min-width: 0; }
   .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent); }
   .pinout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .pinout-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; }
+  .pinout-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; min-width: 0; }
   .pinout-box h3 { margin: 0 0 6px; font-size: 0.9rem; color: #f8fafc; }
-  .pinout-box pre { margin: 0; font-family: Consolas, monospace; font-size: 0.75rem; color: #cbd5e1; line-height: 1.35; overflow-x: auto; }
+  .pinout-box pre { margin: 0; font-family: Consolas, monospace; font-size: 0.75rem; color: #cbd5e1; line-height: 1.35; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; }
@@ -46,11 +52,22 @@
   .comp-el { cursor: pointer; }
   .dim { opacity: 0.2 !important; }
   .hi-trace { stroke-width: 5.5 !important; filter: drop-shadow(0 0 4px #fff); }
+  @media (max-width: 768px) {
+    header { padding: 12px 14px; }
+    header h1 { font-size: 1.04rem; }
+    main { padding: 10px 10px 24px; }
+    .board-wrap { padding: 10px; }
+    .card { padding: 12px 12px; }
+    .pinout-grid { grid-template-columns: 1fr; }
+    .legend { gap: 6px 12px; font-size: 0.77rem; }
+    button, .toggle, a.nav-btn { padding: 6px 9px; font-size: 0.79rem; }
+    .inspector { padding: 10px 12px; font-size: 0.84rem; }
+  }
   @media print {
     body { background: #fff; color: #000; }
-    header, .controls, .inspector { display: none; }
+    header, .controls, .inspector, .zoom-bar { display: none; }
     .board-wrap, .card { background: #fff; border: 1px solid #999; box-shadow: none; break-inside: avoid; }
-    svg#board { box-shadow: none; border: 2px solid #333; }
+    svg#board { width: 100% !important; max-width: 100% !important; height: auto !important; box-shadow: none; border: 2px solid #333; }
     th, td { border-color: #ccc; color: #000; }
     .pinout-box { background: #f8fafc; border-color: #ccc; }
     .pinout-box pre, .pinout-box h3, .card h2, .legend { color: #000; }
@@ -72,13 +89,24 @@
     <label class="toggle"><input type="checkbox" id="chkZones" checked onchange="render()"> Stage Zones</label>
     <button onclick="clearSelection()">Clear Highlight</button>
     <button onclick="window.print()">Print / Save PDF</button>
+    <a class="nav-btn" href="schematic.html">Schematic</a>
+    <a class="nav-btn" href="tank_calculator.html">Tank Calc</a>
   </div>
 </header>
 
 <main>
   <div class="board-wrap">
     <div class="board-header">
-      <div id="viewTitle" style="font-weight:600; font-size:0.95rem;">TOP VIEW — Component Side (Look down at perfboard; IC notches face LEFT)</div>
+      <div class="board-top-row">
+        <div id="viewTitle" style="font-weight:600; font-size:0.95rem;">TOP VIEW — Component Side (Look down at perfboard; IC notches face LEFT)</div>
+        <div class="zoom-bar" role="group" aria-label="Board zoom">
+          <span>Board Zoom:</span>
+          <button id="zFit" class="active" onclick="setZoom('fit')">Fit</button>
+          <button id="z100" onclick="setZoom(1)">100%</button>
+          <button id="z150" onclick="setZoom(1.5)">150%</button>
+          <button id="z200" onclick="setZoom(2)">200%</button>
+        </div>
+      </div>
       <div class="legend">
         <span><i class="swatch" style="background:#ef4444"></i>+Vs (+10..12 V rec., 9 V min)</span>
         <span><i class="swatch" style="background:#111827; border:1px solid #64748b"></i>GND_PWR (True 0 V — RF, LM386, Speaker, Power −)</span>
@@ -87,7 +115,9 @@
         <span><i class="swatch" style="background:#a855f7"></i>Insulated Wire Jumper (Only 1!)</span>
       </div>
     </div>
-    <svg id="board" width="1390" height="908" viewBox="0 0 1390 908"></svg>
+    <div class="board-scroll">
+      <svg id="board" width="1390" height="908" viewBox="0 0 1390 908"></svg>
+    </div>
     <div class="inspector" id="inspector">
       <div><strong>Click any component, wire, or BOM row</strong> to highlight its electrical net and inspect exact hole coordinates.</div>
       <span class="badge">V4 Verified: 60×38 board · 33 parts · 82 pins · 1 jumper · 1.0×4.5 cm rod · Upright 16 mm RV1 · Opt. 5 mm RV2</span>
@@ -134,10 +164,12 @@
       </div>
 
       <h2 style="margin-top:14px;">Top-Side Insulated Wire Jumpers (Only 1!)</h2>
-      <table id="jumperTable">
-        <thead><tr><th>Jumper</th><th>From → To</th><th>Net</th><th>Purpose</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-wrap">
+        <table id="jumperTable">
+          <thead><tr><th>Jumper</th><th>From → To</th><th>Net</th><th>Purpose</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="card steps">
@@ -160,10 +192,12 @@
 
   <div class="card" style="margin-top:18px;">
     <h2>Bill of Materials (BOM) &amp; Exact Hole Coordinates (V4)</h2>
-    <table id="bomTable">
-      <thead><tr><th>Done</th><th>Ref</th><th>Value</th><th>Stage</th><th>Pin Hole Coordinates</th><th>Notes</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    <div class="table-wrap">
+      <table id="bomTable">
+        <thead><tr><th>Done</th><th>Ref</th><th>Value</th><th>Stage</th><th>Pin Hole Coordinates</th><th>Notes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
 </main>
 
@@ -499,6 +533,20 @@ function populateTables() {
     tr.addEventListener('click', () => selectNet(jp.net, null));
     jBody.appendChild(tr);
   });
+}
+
+function setZoom(mode) {
+  const svg = document.getElementById('board');
+  const map = { fit: 'zFit', 1: 'z100', 1.5: 'z150', 2: 'z200' };
+  Object.values(map).forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(map[mode]).classList.add('active');
+  if (mode === 'fit') {
+    svg.style.width = '100%';
+    svg.style.maxWidth = '1390px';
+  } else {
+    svg.style.width = Math.round(1390 * mode) + 'px';
+    svg.style.maxWidth = 'none';
+  }
 }
 
 populateTables();

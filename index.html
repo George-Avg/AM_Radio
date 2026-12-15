@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Radio Receiver (ERT 729 kHz) — Lab Bench Tools</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 16px 36px;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #082f49;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.25;
+  }
+  .lead {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  a.tool {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  a.tool:hover, a.tool:active {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .tool-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .tool-arrow {
+    color: var(--muted);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .tool-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    color: #cbd5e1;
+  }
+  .specs {
+    margin-top: 22px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .specs strong { color: var(--text); }
+  .footer-links {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.84rem;
+  }
+  .footer-links a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .footer-links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">ERT PROTO PROGRAMMA · 729 kHz</span>
+    <h1>AM Radio Receiver — Lab Bench Tools</h1>
+    <p class="lead">Mobile-ready interactive layout, schematic, and tuning calculator for the <code>60×38</code> one-sided perfboard build.</p>
+
+    <div class="cards">
+      <a class="tool" href="design/perfboard_layout.html">
+        <div class="tool-top">
+          <span class="tool-title">Perfboard Layout (Top &amp; Mirrored Bottom)</span>
+          <span class="tool-arrow">→</span>
+        </div>
+        <p class="tool-desc">Tap any component or trace to highlight its full net, toggle Top vs. Mirrored Solder Side, check pinouts, and follow the 4-stage build order.</p>
+      </a>
+
+      <a class="tool" href="design/schematic.html">
+        <div class="tool-top">
+          <span class="tool-title">Circuit Schematic (V4)</span>
+          <span class="tool-arrow">→</span>
+        </div>
+        <p class="tool-desc">Full single-supply TL082 + LM386 schematic with isolated VREF splitter, RF tank equations, and C_stray reference.</p>
+      </a>
+
+      <a class="tool" href="design/tank_calculator.html">
+        <div class="tool-top">
+          <span class="tool-title">RF Tank Tuning Calculator</span>
+          <span class="tool-arrow">→</span>
+        </div>
+        <p class="tool-desc">Plug in your measured L2 (µH), C_pad (pF), and C_stray range to see the exact C_var window, visual trimmer gauge, and nearest E12/E24 capacitors.</p>
+      </a>
+    </div>
+
+    <div class="specs">
+      <strong>Quick Bench Specs:</strong> 10–12 V DC (9 V min) · <code>L2 ≈ 61t (~170 µH)</code> + <code>L1 = 8t</code> · <code>C_var = 10–60 pF</code> + required <code>C_pad = 240 pF</code> (alt <code>220 pF</code>) · <code>TL082</code> + <code>LM386</code> · <code>8 Ω / 0.5 W</code> speaker · 1 wire jumper (<code>J1: R19-C51 → R23-C51</code>).
+    </div>
+
+    <div class="footer-links">
+      <a href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">Full Design Guide (GitHub)</a>
+      <a href="https://github.com/George-Avg/AM_Radio">GitHub Repository</a>
+    </div>
+  </div>
+</body>
+</html>
