@@ -1,6 +1,6 @@
 # AM Radio Receiver (ERT 729 kHz)
 
-A complete, end-to-end **Amplitude Modulation (AM / Medium Wave) Radio Receiver** designed, simulated in **LTspice**, and laid out for hand-soldering on a **`9.7 × 15.7 cm` (`70 × 38` hole) perfboard**.
+A complete, end-to-end **Amplitude Modulation (AM / Medium Wave) Radio Receiver** designed, simulated in **LTspice**, and laid out for hand-soldering on a **`9.8 × 15.5 cm` (`60 × 38` hole) one-sided perfboard**.
 
 Built for an introductory Electronics & Telecommunications laboratory project and tuned specifically for **ERT Proto Programma (`729 kHz`, Athens, Greece)**, this project demonstrates how raw radio waves in the air are selected, demodulated, pre-amplified, and turned into room-filling audio using discrete passive components and two classic analog ICs (**TL082/TL072** + **LM386**).
 
@@ -39,12 +39,12 @@ flowchart LR
 | Parameter | Specification |
 | :--- | :--- |
 | **Target Broadcast** | **ERT Proto Programma (Athens AM/MW)** — **`f₀ = 729 kHz`** |
-| **RF Transformer (`T1`)** | `4.2 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 730 µH)`** + **`L1 = 8 turns`** side-by-side |
+| **RF Transformer (`T1`)** | `1.0 × 4.5 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 730 µH)`** + **`L1 = 8 turns`** side-by-side |
 | **Tuning Tank** | `C_var = 10–60 pF` trimmer + optional `C_pad = 22 pF / 33 pF` (`C_total ≈ 65.3 pF` at `729 kHz`) |
 | **Pre-Amplifier (`U1`)** | `TL082` / `TL072` dual JFET op-amp (`LM741` used in LTspice) — Buffer (`+1`) + Inverting Amp (`−10`) |
 | **Power Amplifier (`U2`)** | `LM386` — Gain `20` (jumper `JP_G` open) or `200` (`JP_G` closed) driving `8 Ω / 0.5 W` speaker |
 | **Power Supply** | Single **`10–12 V`** DC input (`9 V` battery min), `GND_PWR (0 V)` + isolated `VREF (+Vs/2)` |
-| **Perfboard Layout** | `9.7 × 15.7 cm` (`70 × 38` holes, `2.54 mm` grid), **33 components, 1 top-side jumper (`J1`)**, all resistors flat |
+| **Perfboard Layout** | `9.8 × 15.5 cm` (`60 × 38` holes, one-sided, `2.54 mm` grid), **33 parts (opt. `5 mm` `RV2`), 1 top-side jumper (`J1`)**, upright `16 mm` `RV1` |
 | **Verified LTspice Output** | `Vref_dc = 4.994 V`, `Vspk_rms = 1.164 V`, `Pspk = 169.3 mW` (clean unclipped `1 kHz` audio) |
 
 ---
@@ -58,7 +58,7 @@ Radio/
 │   ├── DESIGN_GUIDE.md                # Full component-by-component & engineering design guide
 │   └── Radio_instructions.pdf         # Original university laboratory instructions
 ├── design/                            # Final V4 hardware design files
-│   ├── perfboard_layout.html          # Interactive 70x38 perfboard layout (Top & Mirrored Bottom views)
+│   ├── perfboard_layout.html          # Interactive 60x38 perfboard layout (Top & Mirrored Bottom views)
 │   ├── schematic.html                 # Printable schematic viewer
 │   └── schematic.svg                  # Standalone vector circuit schematic
 └── simulation/                        # LTspice simulation & custom symbols/models
