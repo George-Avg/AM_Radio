@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README — AM Radio Receiver (ERT 729 kHz)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --nav-bg: #0b1220;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+  .top-nav {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+  .top-nav .brand {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .top-nav .nav-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .top-nav .nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .top-nav .nav-link:hover {
+    color: var(--accent);
+    border-color: var(--border);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .top-nav .nav-link.active {
+    background: var(--accent);
+    color: #082f49;
+    border-color: var(--accent);
+  }
+  .top-nav .nav-link.gh-btn {
+    border: 1px solid #475569;
+    color: #f8fafc;
+    background: #1e293b;
+  }
+  .top-nav .nav-link.gh-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  main {
+    padding: 20px 16px 44px;
+  }
+  .doc-card {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    min-width: 0;
+  }
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .doc-meta a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .doc-meta a:hover { text-decoration: underline; }
+
+  /* Rendered Markdown typography */
+  .md-body h1 { margin: 0 0 14px; font-size: 1.6rem; line-height: 1.25; color: #f8fafc; }
+  .md-body h2 { margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.22rem; color: var(--accent); }
+  .md-body h3 { margin: 20px 0 8px; font-size: 1.04rem; color: #e2e8f0; }
+  .md-body p { margin: 0 0 12px; color: #e2e8f0; }
+  .md-body ul, .md-body ol { margin: 0 0 14px; padding-left: 22px; color: #e2e8f0; }
+  .md-body li { margin-bottom: 6px; }
+  .md-body a { color: var(--accent); text-decoration: none; }
+  .md-body a:hover { text-decoration: underline; }
+  .md-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .md-body code {
+    background: #0f172a;
+    color: #7dd3fc;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 0.86em;
+  }
+  .md-body pre {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 14px;
+  }
+  .md-body pre code {
+    background: transparent;
+    color: #cbd5e1;
+    padding: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .md-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    margin: 14px auto;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0 16px;
+  }
+  .md-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .md-body th, .md-body td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .md-body th {
+    color: var(--muted);
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.55);
+  }
+  .mermaid-wrap {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0 16px;
+    text-align: center;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+  }
+  @media (max-width: 768px) {
+    main { padding: 10px 8px 28px; }
+    .doc-card { padding: 14px 12px; border-radius: 8px; }
+    .md-body h1 { font-size: 1.32rem; }
+    .md-body h2 { font-size: 1.1rem; }
+    .md-body table { font-size: 0.8rem; }
+  }
+  @media print {
+    .top-nav, .doc-meta { display: none; }
+    body { background: #fff; color: #000; }
+    .doc-card { border: none; background: #fff; padding: 0; max-width: 100%; }
+    .md-body h1, .md-body h2, .md-body h3, .md-body p, .md-body li { color: #000; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Site navigation">
+  <a class="brand" href="../index.html">AM Radio · 729 kHz</a>
+  <div class="nav-items">
+    <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="../design/perfboard_layout.html">Perfboard</a>
+    <a class="nav-link" href="../design/schematic.html">Schematic</a>
+    <a class="nav-link" href="../design/tank_calculator.html">Tank Calc</a>
+    <a class="nav-link active" href="readme.html">README</a>
+    <a class="nav-link" href="design_guide.html">Design Guide</a>
+    <a class="nav-link gh-btn" href="https://github.com/George-Avg/AM_Radio" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<main>
+  <article class="doc-card">
+    <div class="doc-meta">
+      <span>Hosted copy of <code>README.md</code></span>
+      <a href="https://github.com/George-Avg/AM_Radio/blob/main/README.md" target="_blank" rel="noopener">View raw Markdown on GitHub ↗</a>
+    </div>
+    <div id="content" class="md-body">Loading document…</div>
+  </article>
+</main>
+
+<script type="text/markdown" id="fallback-md"># AM Radio Receiver (ERT 729 kHz)
+
+A complete, end-to-end **Amplitude Modulation (AM / Medium Wave) Radio Receiver** designed, simulated in **LTspice**, and laid out for hand-soldering on a **`9.8 × 15.5 cm` (`60 × 38` hole) one-sided perfboard**.
+
+Built for an introductory Electronics & Telecommunications laboratory project and tuned specifically for **ERT Proto Programma (`729 kHz`, Athens, Greece)**, this project demonstrates how raw radio waves in the air are selected, demodulated, pre-amplified, and turned into room-filling audio using discrete passive components and two classic analog ICs (**TL082/TL072** + **LM386**).
+
+![AM Radio Receiver V4 Schematic](design/schematic.svg)
+
+---
+
+## Why This Project Exists
+
+Modern digital radios hide all RF and analog physics inside a single black-box DSP chip. Building an analog AM receiver from scratch exposes every core concept of analog electronics and telecommunications in one tangible circuit:
+
+1. **RF Resonance & Impedance Matching:** Selecting one broadcast station (`729 kHz`) out of the crowded electromagnetic spectrum using an LC resonant tank (`L2` + `C_var`) and transformer coupling (`L1`).
+2. **Envelope Detection (Demodulation):** Recovering the low-frequency audio waveform (`~300 Hz – 3.4 kHz`) riding on top of a `729 kHz` radio carrier using a low-threshold Germanium diode (`1N34A`).
+3. **Op-Amp Signal Conditioning:** Buffering a high-impedance detector without loading it (`TL082A`), applying clean audio voltage gain (`TL082B`, Gain = `−10`), and properly managing **single-supply virtual-ground biasing (`VREF = +Vs/2`)**.
+4. **Audio Power Amplification:** Driving a real low-impedance `8 Ω / 0.5 W` loudspeaker cleanly with an `LM386` power amp (Gain `20 / 200`) while preventing perfboard oscillation and rail collapse.
+
+---
+
+## Signal Chain Overview
+
+```mermaid
+flowchart LR
+    ANT["Antenna<br/>(Building or 3–10 m wire)"] --> L1L2["RF Transformer<br/>L1 (8t, ~2.9 µH) : L2 (~61t, 170 µH)<br/>+ C_var (10–60 pF) + C_pad (240 pF)"]
+    L1L2 --> DET["Envelope Detector<br/>Ge Diode D1 + R1 (47 kΩ)<br/>+ C1 (1000 pF) + C2 (100 nF)"]
+    DET --> U1A["Buffer<br/>TL082A (Gain = +1)<br/>Biased at VREF"]
+    U1A --> U1B["Pre-Amp<br/>TL082B (Gain = -10)<br/>R3=1 kΩ, R4=10 kΩ"]
+    U1B --> VOL["DC Block + Volume + LPF<br/>C3 (22 µF) + RV1 (10 kΩ)<br/>+ R6 (10 kΩ) + C4 (2200 pF)"]
+    VOL --> U2["Power Amp<br/>LM386 (Gain = 20 / 200)<br/>+ Zobel (C8, R7) + C9 (220 µF)"]
+    U2 --> SPK["Speaker<br/>8 Ω / 0.5 W"]
+```
+
+---
+
+## Key Hardware Specifications (`main`)
+
+| Parameter | Specification |
+| :--- | :--- |
+| **Target Broadcast** | **ERT Proto Programma (Athens AM/MW)** — **`f₀ = 729 kHz`** |
+| **RF Transformer (`T1`)** | `1.0 × 4.5 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 170 µH)`** + **`L1 = 8 turns (≈ 2.9 µH)`** side-by-side |
+| **Tuning Tank** | `C_var = 10–60 pF` trimmer + **required `C_pad = 240 pF`** (alt: `220 pF`) (`C_total ≈ 280.4 pF` at `729 kHz`; tunes `691–754 kHz` with `240 pF` or `714–785 kHz` with `220 pF`) |
+| **Pre-Amplifier (`U1`)** | `TL082` / `TL072` dual JFET op-amp (`LM741` used in LTspice) — Buffer (`+1`) + Inverting Amp (`−10`) |
+| **Power Amplifier (`U2`)** | `LM386` — Gain `20` (jumper `JP_G` open) or `200` (`JP_G` closed) driving `8 Ω / 0.5 W` speaker |
+| **Power Supply** | Single **`10–12 V`** DC input (`9 V` battery min), `GND_PWR (0 V)` + isolated `VREF (+Vs/2)` |
+| **Perfboard Layout** | `9.8 × 15.5 cm` (`60 × 38` holes, one-sided, `2.54 mm` grid), **33 parts (opt. `5 mm` `RV2`), 1 top-side jumper (`J1`)**, upright `16 mm` `RV1` |
+| **LTspice Simulation** | `10 V` single supply, `729 kHz` AM carrier (`80%` mod @ `1 kHz`), `L2 = 170 µH` / `C_pad = 240 pF` / `C_var = 40 pF`; `Ctrl + L` reports `Vref_dc` (`≈ 5.0 V`), `Vspk_rms`, and `Pspk_mW` |
+
+---
+
+## Repository Structure
+
+```text
+Radio/
+├── README.md                          # Project overview, specs, and navigation
+├── docs/
+│   ├── DESIGN_GUIDE.md                # Full component-by-component & engineering design guide
+│   └── Radio_instructions.pdf         # Original university laboratory instructions
+├── design/                            # Final V4 hardware design files
+│   ├── perfboard_layout.html          # Interactive 60x38 perfboard layout (Top & Mirrored Bottom views)
+│   ├── schematic.html                 # Printable schematic viewer
+│   ├── schematic.svg                  # Standalone vector circuit schematic
+│   └── tank_calculator.html           # Interactive LC tank calculator (L2, C_pad, C_stray -> C_var)
+└── simulation/                        # LTspice simulation & custom symbols/models
+    ├── AM_Radio.asc                   # Verified V4 LTspice schematic (ERT 729 kHz)
+    ├── LM386.asy / LM386.sub          # Datasheet-style LM386 triangle symbol + subcircuit
+    ├── LM741.ASY / LM741.lib          # LM741 op-amp symbol + National Semiconductor model
+    └── potentiometer.asy / .sub       # Custom 3-pin linear potentiometer symbol + model
+```
+
+---
+
+## Quick Start
+
+1. **Read the Deep Dive:** Open [docs/DESIGN_GUIDE.md](docs/DESIGN_GUIDE.md) for a plain-English + mathematical explanation of **what every single component does** and **why each engineering choice was made**.
+2. **Inspect the Schematic:** Open [design/schematic.html](design/schematic.html) (or [design/schematic.svg](design/schematic.svg)) in any browser to view or print.
+3. **Solder the Perfboard:** Open [design/perfboard_layout.html](design/perfboard_layout.html) in a browser — toggle **Top View** and **Mirrored Bottom View**, click any component or wire to highlight its full electrical net, and follow the 4-stage build & test checklist.
+4. **Calculate Tank Values:** Open [design/tank_calculator.html](design/tank_calculator.html) in a browser to plug in any measured `L2` (`µH`), `C_pad` (`pF`), and `C_stray` range and immediately see the required `C_var` window, visual trimmer fit gauge, and nearest standard E12/E24 `C_pad` recommendations.
+5. **Run the LTspice Simulation:** Open [simulation/AM_Radio.asc](simulation/AM_Radio.asc) in LTspice and click **Run** (all custom `.asy`, `.sub`, and `.lib` files live in `simulation/` so models load automatically). Press **`Ctrl + L`** after running to read `Vref_dc`, `Vspk_rms`, and `Pspk_mW`.
+
+---
+
+## Design Evolution (Git Tags)
+
+Every stage of the engineering iteration is preserved cleanly in Git history:
+
+| Tag | Milestone & Key Engineering Fixes |
+| :--- | :--- |
+| **`v1`** | Initial perfboard layout matching the PDF schematic (`TL082` + `LM386` + split-rail PSU). |
+| **`v2`** | Fixed critical single-supply bug (removed `LM386` load from the `100 kΩ` virtual-ground divider), added anti-oscillation decoupling (`C12`) & `JP_G` gain jumper, realistic `5.08 mm` footprints, and created textbook SVG schematic. |
+| **`v3`** | Moved RF tank & detector from `VREF` to **true `0 V` (`GND_PWR`)** for lab oscilloscope/building-antenna safety; swapped Row `A`/`C` to cut wire jumpers down to **just 1 (`J1`)**; fixed `R4` to a flat 4-hole span; upgraded `C1` to `1000 pF` primary; scaled to exact `70 × 38` (`9.7 × 15.7 cm`) board + optional `C_pad`. |
+| **`v4`** | Locked in measured coil specs (**`L2 ≈ 61t / ≈ 730 µH`**, **`L1 = 8t`** on `4.2 cm` ferrite rod), ERT **`729 kHz`** target, and LaTeX-style vector tuning equations on the schematic. |
+| **`v4.1`** | Synced LTspice simulation to V4 (`729 kHz` carrier, `{Rant}` antenna parameter, `0.05 µs` timestep, custom 3-pin `potentiometer` symbol, datasheet-style `LM386` triangle symbol with zero floating pins) and added full documentation. |
+| **`main`** | Updated perfboard to actual `60 × 38` (`9.8 × 15.5 cm`) board, `1.0 × 4.5 cm` ferrite rod, upright `16 mm` `RV1`, and optional `5 mm` `RV2`; corrected tank, schematic, LTspice, and docs to measured **`L2 ≈ 170 µH`** (`L1 ≈ 2.9 µH`) with **required `C_pad = 240 pF`** (alt: `220 pF`) for ERT `729 kHz`. |
+
+*(Switch to any historical revision locally with `git checkout v1` / `v2` / `v3` / `v4` / `v4.1`.)*
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+const IS_README = true;
+const MD_FETCH_PATH = '../README.md';
+const REPO_BLOB = "https://github.com/George-Avg/AM_Radio/blob/main/";
+
+function rewriteRelativeUrl(href) {
+  if (!href || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('#') || href.startsWith('mailto:')) {
+    return href;
+  }
+  if (IS_README) {
+    if (href === 'docs/DESIGN_GUIDE.md') return 'design_guide.html';
+    if (href.startsWith('design/')) return '../' + href;
+    if (href.startsWith('simulation/') || href.startsWith('docs/')) return REPO_BLOB + href;
+    return '../' + href;
+  } else {
+    if (href === '../README.md') return 'readme.html';
+    if (href.startsWith('../simulation/')) return REPO_BLOB + href.replace(/^\.\.\//, '');
+    return href;
+  }
+}
+
+async function loadMarkdown() {
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    try {
+      const res = await fetch(MD_FETCH_PATH, { cache: 'no-cache' });
+      if (res.ok) return await res.text();
+    } catch (e) {}
+  }
+  return document.getElementById('fallback-md').textContent;
+}
+
+async function renderDoc() {
+  const container = document.getElementById('content');
+  const md = await loadMarkdown();
+
+  if (typeof marked === 'undefined') {
+    container.innerHTML = '<pre></pre>';
+    container.querySelector('pre').textContent = md;
+    return;
+  }
+
+  // Protect code blocks first, then extract $$...$$ and $...$ math so Markdown never mangles underscores
+  const codeTokens = [];
+  let work = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
+    codeTokens.push(m);
+    return `@@CODE${codeTokens.length - 1}@@`;
+  });
+
+  const mathTokens = [];
+  work = work.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+    mathTokens.push({ display: true, expr: expr.trim() });
+    return `@@MATH${mathTokens.length - 1}@@`;
+  });
+  work = work.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, (_, pre, expr) => {
+    mathTokens.push({ display: false, expr: expr.trim() });
+    return `${pre}@@MATH${mathTokens.length - 1}@@`;
+  });
+
+  work = work.replace(/@@CODE(\d+)@@/g, (_, idx) => codeTokens[Number(idx)]);
+
+  marked.setOptions({ gfm: true, breaks: false });
+  let html = marked.parse(work);
+
+  // Restore math with KaTeX (or readable fallback if KaTeX unavailable)
+  html = html.replace(/@@MATH(\d+)@@/g, (_, idx) => {
+    const tok = mathTokens[Number(idx)];
+    if (typeof katex !== 'undefined') {
+      try {
+        return katex.renderToString(tok.expr, { displayMode: tok.display, throwOnError: false });
+      } catch (e) {}
+    }
+    return tok.display ? `<pre>${tok.expr}</pre>` : `<code>${tok.expr}</code>`;
+  });
+
+  container.innerHTML = html;
+
+  // Wrap every table for mobile horizontal scroll
+  container.querySelectorAll('table').forEach((tbl) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+
+  // Rewrite relative links & images so every button/schematic image works on GitHub Pages
+  container.querySelectorAll('a[href]').forEach((a) => {
+    const orig = a.getAttribute('href');
+    const next = rewriteRelativeUrl(orig);
+    a.setAttribute('href', next);
+    if (next.startsWith('http')) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  });
+  container.querySelectorAll('img[src]').forEach((img) => {
+    img.setAttribute('src', rewriteRelativeUrl(img.getAttribute('src')));
+  });
+
+  // Convert ```mermaid blocks into live Mermaid diagrams
+  const mermaidBlocks = container.querySelectorAll('pre > code.language-mermaid');
+  if (mermaidBlocks.length && typeof mermaid !== 'undefined') {
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    for (let i = 0; i < mermaidBlocks.length; i++) {
+      const code = mermaidBlocks[i];
+      const pre = code.parentElement;
+      const div = document.createElement('div');
+      div.className = 'mermaid-wrap';
+      try {
+        const { svg } = await mermaid.render('mmd-' + i, code.textContent);
+        div.innerHTML = svg;
+        pre.replaceWith(div);
+      } catch (e) {}
+    }
+  }
+}
+
+renderDoc();
+</script>
+</body>
+</html>

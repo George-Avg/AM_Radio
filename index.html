@@ -68,6 +68,15 @@
     color: #082f49;
     border-color: var(--accent);
   }
+  .top-nav .nav-link.gh-btn {
+    border: 1px solid #475569;
+    color: #f8fafc;
+    background: #1e293b;
+  }
+  .top-nav .nav-link.gh-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
   main {
     padding: 20px 16px 36px;
   }
@@ -170,8 +179,9 @@
     <a class="nav-link" href="design/perfboard_layout.html">Perfboard</a>
     <a class="nav-link" href="design/schematic.html">Schematic</a>
     <a class="nav-link" href="design/tank_calculator.html">Tank Calc</a>
-    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/README.md">README ↗</a>
-    <a class="nav-link" href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">Design Guide ↗</a>
+    <a class="nav-link" href="docs/readme.html">README</a>
+    <a class="nav-link" href="docs/design_guide.html">Design Guide</a>
+    <a class="nav-link gh-btn" href="https://github.com/George-Avg/AM_Radio" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
 
@@ -210,28 +220,28 @@
 
     <div class="section-label">Documentation &amp; Files</div>
     <div class="cards">
-      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio/blob/main/README.md">
+      <a class="tool doc-card" href="docs/readme.html">
         <div class="tool-top">
           <span class="tool-title">README — Project Overview &amp; Quick Start</span>
-          <span class="tool-arrow">↗</span>
+          <span class="tool-arrow">→</span>
         </div>
-        <p class="tool-desc">Signal chain diagram, hardware specs, repository layout, and Git version history (rendered on GitHub).</p>
+        <p class="tool-desc">Signal chain diagram, hardware specs, repository layout, and Git version history.</p>
       </a>
 
-      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio/blob/main/docs/DESIGN_GUIDE.md">
+      <a class="tool doc-card" href="docs/design_guide.html">
         <div class="tool-top">
           <span class="tool-title">Complete Engineering &amp; Design Guide</span>
-          <span class="tool-arrow">↗</span>
+          <span class="tool-arrow">→</span>
         </div>
-        <p class="tool-desc">Component-by-component breakdown, RF transformer &amp; single-supply math, LTspice guide, and Athens tuning tips (rendered on GitHub).</p>
+        <p class="tool-desc">Component-by-component breakdown, RF transformer &amp; single-supply math, LTspice guide, and Athens tuning tips.</p>
       </a>
 
-      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio">
+      <a class="tool doc-card" href="https://github.com/George-Avg/AM_Radio" target="_blank" rel="noopener">
         <div class="tool-top">
           <span class="tool-title">GitHub Repository (All Files &amp; LTspice)</span>
           <span class="tool-arrow">↗</span>
         </div>
-        <p class="tool-desc">Browse source files, LTspice simulation (<code>AM_Radio.asc</code> + custom symbols), and original lab instructions PDF.</p>
+        <p class="tool-desc">Open the GitHub repo to browse source files, LTspice simulation (<code>AM_Radio.asc</code> + custom symbols), and original lab instructions PDF.</p>
       </a>
     </div>
 
