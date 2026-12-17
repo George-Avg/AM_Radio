@@ -26,7 +26,7 @@ flowchart LR
     ANT["Antenna<br/>(Building or 3–10 m wire)"] --> L1L2["RF Transformer<br/>L1 (8t, ~2.9 µH) : L2 (~61t, 170 µH)<br/>+ C_var (10–60 pF) + C_pad (240 pF)"]
     L1L2 --> DET["Envelope Detector<br/>Ge Diode D1 + R1 (47 kΩ)<br/>+ C1 (1000 pF) + C2 (100 nF)"]
     DET --> U1A["Buffer<br/>TL082A (Gain = +1)<br/>Biased at VREF"]
-    U1A --> U1B["Pre-Amp<br/>TL082B (Gain = -10)<br/>R3=1 kΩ, R4=10 kΩ"]
+    U1A --> U1B["Pre-Amp<br/>TL082B (Gain = 0 to -10)<br/>R3=1 kΩ, R4=10 kΩ trimmer"]
     U1B --> VOL["DC Block + Volume + LPF<br/>C3 (22 µF) + RV1 (10 kΩ)<br/>+ R6 (10 kΩ) + C4 (2200 pF)"]
     VOL --> U2["Power Amp<br/>LM386 (Gain = 20 / 200)<br/>+ Zobel (C8, R7) + C9 (220 µF)"]
     U2 --> SPK["Speaker<br/>8 Ω / 0.5 W"]
@@ -41,7 +41,7 @@ flowchart LR
 | **Target Broadcast** | **ERT Proto Programma (Athens AM/MW)** — **`f₀ = 729 kHz`** |
 | **RF Transformer (`T1`)** | `1.0 × 4.5 cm` ferrite rod, **`L2 ≈ 61 turns (≈ 170 µH)`** + **`L1 = 8 turns (≈ 2.9 µH)`** side-by-side |
 | **Tuning Tank** | `C_var = 10–60 pF` trimmer + **required `C_pad = 240 pF`** (alt: `220 pF`) (`C_total ≈ 280.4 pF` at `729 kHz`; tunes `691–754 kHz` with `240 pF` or `714–785 kHz` with `220 pF`) |
-| **Pre-Amplifier (`U1`)** | `TL082` / `TL072` dual JFET op-amp (`LM741` used in LTspice) — Buffer (`+1`) + Inverting Amp (`−10`) |
+| **Pre-Amplifier (`U1`)** | `TL082` / `TL072` dual JFET op-amp (`LM741` used in LTspice) — Buffer (`+1`) + Inverting Amp (`0` to `−10` via `10 kΩ` `R4` trimmer) |
 | **Power Amplifier (`U2`)** | `LM386` — Gain `20` (jumper `JP_G` open) or `200` (`JP_G` closed) driving `8 Ω / 0.5 W` speaker |
 | **Power Supply** | Single **`10–12 V`** DC input (`9 V` battery min), `GND_PWR (0 V)` + isolated `VREF (+Vs/2)` |
 | **Perfboard Layout** | `9.8 × 15.5 cm` (`60 × 38` holes, one-sided, `2.54 mm` grid), **33 parts (opt. `5 mm` `RV2`), 1 top-side jumper (`J1`)**, upright `16 mm` `RV1` |
